@@ -196,7 +196,30 @@
       }
       .pdf-box ul { margin: 6px 0 16px; padding-left: 20px; }
       .pdf-obs { border-top: 1px solid #ccc; padding-top: 12px; font-size: 0.95rem; }
-    }
+    }body::before {
+content: ""
+position: fixed;
+inset: 0;
+background: url("./logo-rj.PNG") center / 52% no-repeat;
+opacity: 0.06;
+pointer-events: none;
+z-index: 0;
+}
+body > * {
+position: relative;
+z-index: 1;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body::before {
+    opacity: 0.12;
+    background-size: 60%;
+  }
+      
   </style>
 </head>
 <body>
