@@ -12,53 +12,61 @@
       --text: #0f172a;
       --muted: #475569;
       --accent: #0f4c81;
+      --accent-2: #0284c7;
       --accent-soft: #e0f2fe;
       --success: #15803d;
       --danger: #b91c1c;
       --border: #cbd5e1;
-      --shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.16);
+      --ring: rgba(15, 76, 129, 0.18);
+      --shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.22);
     }
     body.dark-mode {
-      --bg: #0b1220;
-      --surface: #162032;
-      --surface-2: #0f172a;
-      --text: #f8fafc;
+      --bg: #070d19;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #0ea5e9;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --success: #22c55e;
       --danger: #f87171;
-      --border: #2b3b55;
-      --shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.55);
+      --border: #24344d;
+      --ring: rgba(56, 189, 248, 0.22);
+      --shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.7);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 42%), var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: url("./logo-rj.PNG") center / 44% no-repeat;
-      opacity: 0.035;
+      background: url("./logo-rj.PNG") center / 42% no-repeat;
+      opacity: 0.03;
       pointer-events: none;
       z-index: 0;
     }
     body > * { position: relative; z-index: 1; }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: var(--surface);
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
     }
     .header-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -68,83 +76,96 @@
     }
     .brand-block { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: #fff;
-      padding: 3px;
+      padding: 4px;
     }
-    .brand-title { margin: 0; font-size: 1.1rem; font-weight: 700; }
-    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+    .brand-title { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .doc-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, .btn-label {
+
+    button, .btn-label, a.btn-link {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       padding: 9px 13px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    button.sm {
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-    }
-    button:hover, .btn-label:hover { border-color: var(--accent); }
-    button.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    button:active, a.btn-link:active { transform: translateY(1px); }
+    button.sm, a.btn-link.sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    button:hover, .btn-label:hover, a.btn-link:hover { border-color: var(--accent); background: var(--surface-2); }
+    button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
     button.success { background: var(--success); color: #fff; border-color: transparent; }
-    button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
-    button.gear-btn.active { background: var(--accent-soft); border-color: var(--accent); }
+    button.whatsapp { background: #16a34a; color: #fff; border-color: transparent; }
+    button.danger { background: transparent; color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+    button.gear-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* Layout */
     main {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 22px 20px 44px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 20px;
     }
-    @media (min-width: 940px) { main.panel-open { grid-template-columns: 1.25fr 0.85fr; } }
+    @media (min-width: 980px) { main.panel-open { grid-template-columns: 1.32fr 0.82fr; align-items: start; } }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
-    .card h2 { margin: 0; font-size: 1rem; color: var(--accent); font-weight: 700; }
+    .card h2 { margin: 0; font-size: 1.02rem; color: var(--accent); font-weight: 700; }
     .badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .grid-km { display: grid; grid-template-columns: 1fr 84px; gap: 8px; }
-    @media (max-width: 720px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) {
-      .grid-2, .grid-4 { grid-template-columns: 1fr; }
-    }
-    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-km { display: grid; grid-template-columns: 1fr 88px; gap: 8px; }
+    @media (max-width: 760px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 580px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     input, textarea, select {
       width: 100%;
       background: var(--surface-2);
@@ -152,95 +173,107 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    textarea { min-height: 98px; resize: vertical; }
-    .field { margin-bottom: 13px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .photo-preview img { width: 92px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+    textarea { min-height: 106px; resize: vertical; }
+    .field { margin-bottom: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    /* Dropzone photos */
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+    .dropzone input[type="file"] { display: none; }
+    .dropzone-hint { font-size: 0.82rem; color: var(--muted); }
+    .photo-preview { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .photo-item { position: relative; width: 104px; height: 76px; }
+    .photo-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border);
+    }
+    .photo-del {
+      position: absolute; top: -6px; right: -6px;
+      width: 22px; height: 22px; padding: 0; border-radius: 999px;
+      justify-content: center; font-size: 0.85rem;
+      background: var(--danger); color: #fff; border: none;
+    }
 
     /* Blocs dépliables */
     details.block {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 12px 16px;
       margin-bottom: 14px;
       background: var(--surface-2);
     }
     details.block summary {
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--accent);
-      margin-bottom: 8px;
       list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
+    details.block summary::after { content: "▾"; font-size: 0.9rem; color: var(--muted); transition: transform 0.15s ease; }
+    details.block:not([open]) summary::after { transform: rotate(-90deg); }
     details.block[open] summary {
-      padding-bottom: 8px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     /* Tableau pièces */
-    .parts-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0 14px;
-      font-size: 0.88rem;
-    }
-    .parts-table th, .parts-table td {
-      border: 1px solid var(--border);
-      padding: 6px;
-      text-align: left;
-      vertical-align: middle;
-    }
-    .parts-table th {
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .parts-table input[type="text"],
-    .parts-table input[type="number"] {
-      padding: 6px 8px;
-      font-size: 0.86rem;
-      border-radius: 6px;
-    }
-    .parts-table input[type="checkbox"] {
-      width: auto;
-      transform: scale(1.15);
-    }
-    .parts-table td:last-child,
-    .parts-table td:nth-child(5) {
-      text-align: center;
-      width: 56px;
-    }
+    .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+    .parts-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 520px; }
+    .parts-table th, .parts-table td { border: 1px solid var(--border); padding: 6px; vertical-align: middle; }
+    .parts-table th { background: var(--surface); color: var(--muted); font-size: 0.76rem; font-weight: 700; text-align: left; }
+    .parts-table input[type="text"], .parts-table input[type="number"] { padding: 6px 8px; font-size: 0.85rem; border-radius: 7px; }
+    .parts-table input[type="checkbox"] { width: auto; transform: scale(1.15); }
+    .parts-table td:nth-child(5), .parts-table td:last-child { text-align: center; width: 54px; }
 
     /* Totaux */
     .totals-box {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
     }
-    @media (max-width: 720px) { .totals-box { grid-template-columns: repeat(2, 1fr); } }
-    .total-item { text-align: center; }
-    .total-item small { display: block; font-size: 0.75rem; color: var(--muted); }
-    .total-item strong { font-size: 0.96rem; color: var(--accent); }
+    @media (max-width: 760px) { .totals-box { grid-template-columns: repeat(2, 1fr); } }
+    .total-item { text-align: center; padding: 6px; border-radius: 8px; }
+    .total-item small { display: block; font-size: 0.73rem; color: var(--muted); }
+    .total-item strong { font-size: 0.96rem; color: var(--text); }
+    .total-item.highlight { background: var(--accent-soft); }
+    .total-item.highlight strong { color: var(--accent); font-size: 1.05rem; }
 
     /* Signature */
     .sig-canvas {
       width: 100%;
-      max-width: 420px;
-      height: 120px;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
+      max-width: 440px;
+      height: 124px;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
       background: #ffffff;
       touch-action: none;
       display: block;
@@ -248,23 +281,53 @@
       cursor: crosshair;
     }
 
-    .settings-panel { display: none; }
+    /* Panneau réglages & historique */
+    .settings-panel { display: none; position: sticky; top: 84px; }
     .settings-panel.open { display: block; }
-    .settings-section {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-    .report-list { display: grid; gap: 12px; margin-top: 10px; }
+    .settings-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .report-list { display: grid; gap: 10px; margin-top: 10px; max-height: 520px; overflow-y: auto; }
     .report-item {
       border: 1px solid var(--border);
       background: var(--surface-2);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px 14px;
     }
-    .report-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
-    .empty { color: var(--muted); font-size: 0.92rem; }
+    .report-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .empty { color: var(--muted); font-size: 0.9rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      header, .settings-panel, .toolbar, .dropzone, .actions, .remove-part-btn, #addPartBtn, #clearSigBtn, .photo-del, .toast {
+        display: none !important;
+      }
+      body { background: #fff !important; color: #000 !important; }
+      body::before { display: none; }
+      main { display: block; padding: 0; max-width: 100%; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      details.block { break-inside: avoid; background: #fff; }
+      input, textarea, select { border: none; background: transparent; padding: 2px 0; }
+    }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
   <header>
@@ -273,13 +336,18 @@
         <img src="./logo-rj.PNG" alt="Logo RJ Maintenance" class="brand-logo" />
         <div>
           <h1 class="brand-title">RJ Maintenance</h1>
-          <div class="brand-sub">Comptes rendus d'intervention</div>
+          <div class="brand-sub">
+            <span>Comptes rendus d'intervention</span>
+            <span class="doc-pill" id="docRefPill">CR-2026-001</span>
+          </div>
         </div>
       </div>
       <div class="toolbar">
         <button type="button" id="toggleThemeBtn">Mode sombre</button>
+        <button type="button" class="primary" id="pdfBtn">Télécharger PDF</button>
+        <button type="button" id="printBtn">Imprimer</button>
         <button type="button" class="gear-btn" id="toggleSettingsBtn">
-          Réglages <span class="badge" id="reportCount">0 fiche</span>
+          Historique &amp; Réglages <span class="badge" id="reportCount">0 fiche</span>
         </button>
         <button type="button" class="success" id="exportBtn">Exporter JSON</button>
       </div>
@@ -290,11 +358,12 @@
     <section class="card">
       <div class="card-head">
         <h2>Nouveau compte rendu</h2>
+        <span class="badge" id="draftStatus">Brouillon</span>
       </div>
       <form id="reportForm">
         <div class="grid-2">
           <div class="field">
-            <label for="dateInput">Date</label>
+            <label for="dateInput">Date d'intervention</label>
             <input type="date" id="dateInput" required />
           </div>
           <div class="field">
@@ -322,9 +391,14 @@
           <label for="notesInput">Diagnostic &amp; travaux effectués</label>
           <textarea id="notesInput" placeholder="Décrire la panne, les pièces remplacées, les tests..." required></textarea>
         </div>
+
         <div class="field">
-          <label for="photosInput">Photos d'intervention</label>
-          <input type="file" id="photosInput" accept="image/*" multiple />
+          <label>Photos d'intervention (max. 4)</label>
+          <div class="dropzone" id="photoDropzone">
+            <span class="dropzone-hint">Glisser-déposer des images ici ou choisir un fichier</span>
+            <label class="btn-label sm" for="photosInput">+ Ajouter des photos</label>
+            <input type="file" id="photosInput" accept="image/*" multiple />
+          </div>
           <div class="photo-preview" id="photoPreview"></div>
         </div>
 
@@ -345,10 +419,12 @@
         <details class="block" open>
           <summary>Pièces &amp; facturation</summary>
           <div class="actions"><button type="button" class="sm" id="addPartBtn">+ Ajouter une ligne pièce</button></div>
-          <table class="parts-table">
-            <thead><tr><th>Réf.</th><th>Désignation</th><th>Qté</th><th>PU HT</th><th>Client</th><th></th></tr></thead>
-            <tbody id="partsBody"></tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="parts-table">
+              <thead><tr><th>Réf.</th><th>Désignation</th><th>Qté</th><th>PU HT</th><th>Client</th><th></th></tr></thead>
+              <tbody id="partsBody"></tbody>
+            </table>
+          </div>
           <div class="grid-4">
             <div class="field"><label for="discountInput">Remise (%)</label><input type="number" id="discountInput" min="0" max="100" step="0.5" value="0" class="calc-trigger" /></div>
             <div class="field"><label for="vatInput">TVA (%)</label><input type="number" id="vatInput" min="0" max="30" step="0.5" value="0" class="calc-trigger" /></div>
@@ -360,7 +436,7 @@
             <div class="total-item"><small>Pièces HT</small><strong id="sumParts">0,00 €</strong></div>
             <div class="total-item"><small>Total HT</small><strong id="sumHt">0,00 €</strong></div>
             <div class="total-item"><small>TVA</small><strong id="sumVat">0,00 €</strong></div>
-            <div class="total-item"><small>Total TTC</small><strong id="sumTtc">0,00 €</strong></div>
+            <div class="total-item highlight"><small>Total TTC</small><strong id="sumTtc">0,00 €</strong></div>
           </div>
         </details>
 
@@ -369,12 +445,18 @@
           <div class="field"><label for="reservesInput">Réserves / Pièces à prévoir</label><input type="text" id="reservesInput" placeholder="Ex. Flexible bras secondaire à remplacer" /></div>
           <div class="grid-2">
             <div class="field"><label for="signerInput">Signataire client</label><input type="text" id="signerInput" placeholder="Ex. Chef de chantier" /></div>
-            <div class="field"><label>Signature</label><canvas id="sigCanvas" class="sig-canvas" width="420" height="120"></canvas><button type="button" class="sm" id="clearSigBtn">Effacer signature</button></div>
+            <div class="field">
+              <label>Signature</label>
+              <canvas id="sigCanvas" class="sig-canvas" width="440" height="124"></canvas>
+              <button type="button" class="sm" id="clearSigBtn">Effacer signature</button>
+            </div>
           </div>
         </details>
 
         <div class="actions">
-          <button type="submit" class="primary">Enregistrer</button>
+          <button type="submit" class="primary">Enregistrer la fiche</button>
+          <button type="button" class="whatsapp" id="shareWhatsappBtn">WhatsApp</button>
+          <button type="button" id="shareEmailBtn">E-mail</button>
           <button type="button" id="resetFormBtn">Réinitialiser</button>
         </div>
       </form>
@@ -384,23 +466,34 @@
       <div class="card-head">
         <h2>Réglages</h2>
       </div>
-      <div class="field">
-        <label for="techInput">Technicien par défaut</label>
-        <input type="text" id="techInput" placeholder="Nom du technicien" />
+      <div class="grid-2">
+        <div class="field">
+          <label for="techInput">Technicien par défaut</label>
+          <input type="text" id="techInput" placeholder="Nom du technicien" />
+        </div>
+        <div class="field">
+          <label for="emailInput">E-mail destinataire</label>
+          <input type="email" id="emailInput" placeholder="facturation@client.fr" />
+        </div>
       </div>
       <div class="actions">
-        <button type="button" class="primary" id="saveSettingsBtn">Enregistrer les réglages</button>
+        <button type="button" class="primary sm" id="saveSettingsBtn">Enregistrer</button>
       </div>
 
       <div class="settings-section">
         <div class="card-head">
           <h2>Historique</h2>
-          <button type="button" class="danger" id="clearAllBtn">Tout effacer</button>
+          <button type="button" class="danger sm" id="clearAllBtn">Tout effacer</button>
+        </div>
+        <div class="field">
+          <input type="search" id="searchReportsInput" placeholder="Rechercher client, engin, date..." />
         </div>
         <div class="report-list" id="reportList"></div>
       </div>
     </aside>
   </main>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     const STORAGE_KEY = "rj_maintenance_reports_v1";
@@ -410,24 +503,35 @@
     const form = document.getElementById("reportForm");
     const reportList = document.getElementById("reportList");
     const reportCount = document.getElementById("reportCount");
+    const searchReportsInput = document.getElementById("searchReportsInput");
     const photoPreview = document.getElementById("photoPreview");
     const photosInput = document.getElementById("photosInput");
+    const photoDropzone = document.getElementById("photoDropzone");
     const settingsPanel = document.getElementById("settingsPanel");
     const toggleSettingsBtn = document.getElementById("toggleSettingsBtn");
     const toggleThemeBtn = document.getElementById("toggleThemeBtn");
     const techInput = document.getElementById("techInput");
+    const emailInput = document.getElementById("emailInput");
     const partsBody = document.getElementById("partsBody");
     const addPartBtn = document.getElementById("addPartBtn");
     const sigCanvas = document.getElementById("sigCanvas");
     const clearSigBtn = document.getElementById("clearSigBtn");
     const sigCtx = sigCanvas.getContext("2d");
+    const toastEl = document.getElementById("toast");
 
     let currentPhotos = [];
     let hasSignature = false;
     let isDrawing = false;
 
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
     function formatEur(val) {
-      return val.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      return Number(val || 0).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     }
 
     function escapeHtml(str) {
@@ -445,6 +549,16 @@
 
     function saveReports(items) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      updateDocRef();
+    }
+
+    function getDocRef() {
+      const n = loadReports().length + 1;
+      return `CR-${new Date().getFullYear()}-${String(n).padStart(3, "0")}`;
+    }
+
+    function updateDocRef() {
+      document.getElementById("docRefPill").textContent = getDocRef();
     }
 
     function loadSettings() {
@@ -452,7 +566,45 @@
       catch { return {}; }
     }
 
-    // Pièces & Calculs
+    // Photos (input + drag & drop)
+    function handleFiles(fileList) {
+      const remaining = Math.max(0, 4 - currentPhotos.length);
+      const files = Array.from(fileList || []).slice(0, remaining);
+      files.forEach((file) => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          currentPhotos.push(reader.result);
+          renderPhotos();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotos() {
+      photoPreview.innerHTML = currentPhotos.map((src, i) => `
+        <div class="photo-item">
+          <img src="${src}" alt="Photo ${i + 1}" />
+          <button type="button" class="photo-del" onclick="removePhoto(${i})" title="Supprimer">×</button>
+        </div>
+      `).join("");
+    }
+
+    window.removePhoto = function(idx) {
+      currentPhotos.splice(idx, 1);
+      renderPhotos();
+    };
+
+    photosInput.addEventListener("change", () => handleFiles(photosInput.files));
+    ["dragenter", "dragover"].forEach((ev) => {
+      photoDropzone.addEventListener(ev, (e) => { e.preventDefault(); photoDropzone.classList.add("dragover"); });
+    });
+    ["dragleave", "drop"].forEach((ev) => {
+      photoDropzone.addEventListener(ev, (e) => { e.preventDefault(); photoDropzone.classList.remove("dragover"); });
+    });
+    photoDropzone.addEventListener("drop", (e) => handleFiles(e.dataTransfer.files));
+
+    // Pièces & calculs
     function addPartRow(data = {}) {
       const tr = document.createElement("tr");
       tr.innerHTML = `
@@ -463,10 +615,7 @@
         <td><input type="checkbox" class="part-client calc-trigger" ${data.clientProvided ? "checked" : ""} title="Fourni par le client" /></td>
         <td><button type="button" class="sm danger remove-part-btn">×</button></td>
       `;
-      tr.querySelector(".remove-part-btn").addEventListener("click", () => {
-        tr.remove();
-        calculateTotals();
-      });
+      tr.querySelector(".remove-part-btn").addEventListener("click", () => { tr.remove(); calculateTotals(); });
       tr.querySelectorAll(".calc-trigger").forEach((el) => {
         el.addEventListener("input", calculateTotals);
         el.addEventListener("change", calculateTotals);
@@ -497,13 +646,10 @@
       let sumParts = 0;
       partsBody.querySelectorAll("tr").forEach((tr) => {
         if (tr.querySelector(".part-client").checked) return;
-        const qty = parseFloat(tr.querySelector(".part-qty").value) || 0;
-        const pu = parseFloat(tr.querySelector(".part-pu").value) || 0;
-        sumParts += qty * pu;
+        sumParts += (parseFloat(tr.querySelector(".part-qty").value) || 0) * (parseFloat(tr.querySelector(".part-pu").value) || 0);
       });
 
-      const subHt = sumLabor + sumParts;
-      const totalHt = subHt * (1 - Math.min(Math.max(discountPct, 0), 100) / 100);
+      const totalHt = (sumLabor + sumParts) * (1 - Math.min(Math.max(discountPct, 0), 100) / 100);
       const totalVat = totalHt * (Math.max(vatPct, 0) / 100);
       const totalTtc = totalHt + totalVat;
 
@@ -512,7 +658,6 @@
       document.getElementById("sumHt").textContent = formatEur(totalHt);
       document.getElementById("sumVat").textContent = formatEur(totalVat);
       document.getElementById("sumTtc").textContent = formatEur(totalTtc);
-
       return { sumLabor, sumParts, totalHt, totalVat, totalTtc };
     }
 
@@ -523,36 +668,21 @@
     });
 
     // Signature
-    sigCtx.lineWidth = 2;
+    sigCtx.lineWidth = 2.2;
     sigCtx.lineCap = "round";
     sigCtx.strokeStyle = "#0f172a";
 
     function getCanvasPos(e) {
       const rect = sigCanvas.getBoundingClientRect();
-      const scaleX = sigCanvas.width / rect.width;
-      const scaleY = sigCanvas.height / rect.height;
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+      return {
+        x: (clientX - rect.left) * (sigCanvas.width / rect.width),
+        y: (clientY - rect.top) * (sigCanvas.height / rect.height)
+      };
     }
-
-    function startDraw(e) {
-      e.preventDefault();
-      isDrawing = true;
-      hasSignature = true;
-      const pos = getCanvasPos(e);
-      sigCtx.beginPath();
-      sigCtx.moveTo(pos.x, pos.y);
-    }
-
-    function moveDraw(e) {
-      if (!isDrawing) return;
-      e.preventDefault();
-      const pos = getCanvasPos(e);
-      sigCtx.lineTo(pos.x, pos.y);
-      sigCtx.stroke();
-    }
-
+    function startDraw(e) { e.preventDefault(); isDrawing = true; hasSignature = true; const p = getCanvasPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); }
+    function moveDraw(e) { if (!isDrawing) return; e.preventDefault(); const p = getCanvasPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); }
     function stopDraw() { isDrawing = false; }
 
     sigCanvas.addEventListener("mousedown", startDraw);
@@ -562,56 +692,251 @@
     sigCanvas.addEventListener("touchmove", moveDraw, { passive: false });
     window.addEventListener("touchend", stopDraw);
 
-    function clearSignature() {
-      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
-      hasSignature = false;
-    }
+    function clearSignature() { sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); hasSignature = false; }
     clearSigBtn.addEventListener("click", clearSignature);
+
+    // Résumé texte pour WhatsApp / E-mail
+    function buildSummaryText() {
+      const settings = loadSettings();
+      const totals = calculateTotals();
+      const ref = getDocRef();
+      const date = document.getElementById("dateInput").value || "";
+      const client = document.getElementById("clientInput").value.trim() || "Client";
+      const machine = document.getElementById("machineInput").value.trim() || "Engin";
+      const km = document.getElementById("kmInput").value;
+      const unit = document.getElementById("unitInput").value;
+      const notes = document.getElementById("notesInput").value.trim();
+      const fluids = document.getElementById("fluidsInput").value.trim();
+      const reserves = document.getElementById("reservesInput").value.trim();
+      const signer = document.getElementById("signerInput").value.trim();
+      const payment = document.getElementById("paymentMethodInput").value;
+      const parts = getParts();
+
+      const lines = [
+        `RJ Maintenance — ${ref}`,
+        `Date : ${date} | Client : ${client}`,
+        `Engin : ${machine}${km ? ` (${km} ${unit})` : ""}`,
+        settings.tech ? `Technicien : ${settings.tech}` : "",
+        notes ? `Travaux : ${notes}` : "",
+        fluids ? `Fluides : ${fluids}` : "",
+        parts.length ? `Pièces : ${parts.map((p) => `${p.qty}x ${p.label || p.ref}${p.clientProvided ? " (client)" : ""}`).join(", ")}` : "",
+        `Total HT : ${formatEur(totals.totalHt)} | Total TTC : ${formatEur(totals.totalTtc)} (${payment})`,
+        reserves ? `Réserves : ${reserves}` : "",
+        signer ? `Signataire : ${signer}` : ""
+      ].filter(Boolean);
+      return lines.join("\n");
+    }
+
+    document.getElementById("shareWhatsappBtn").addEventListener("click", () => {
+      const text = encodeURIComponent(buildSummaryText());
+      window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
+    });
+
+    document.getElementById("shareEmailBtn").addEventListener("click", () => {
+      const settings = loadSettings();
+      const client = document.getElementById("clientInput").value.trim();
+      const subject = encodeURIComponent(`Compte rendu ${getDocRef()} — ${client || "RJ Maintenance"}`);
+      const body = encodeURIComponent(buildSummaryText());
+      const to = encodeURIComponent(settings.email || "");
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+
+    // PDF direct via jsPDF
+    async function loadImageDataUrl(url) {
+      const res = await fetch(url);
+      const blob = await res.blob();
+      return await new Promise((resolve) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = () => resolve(null);
+        r.readAsDataURL(blob);
+      });
+    }
+
+    document.getElementById("pdfBtn").addEventListener("click", async () => {
+      const jsPDF = window.jspdf && window.jspdf.jsPDF;
+      if (!jsPDF) {
+        showToast("jsPDF indisponible hors ligne — ouverture de l'impression");
+        window.print();
+        return;
+      }
+
+      const doc = new jsPDF({ unit: "mm", format: "a4" });
+      const ref = getDocRef();
+      const settings = loadSettings();
+      const totals = calculateTotals();
+      const date = document.getElementById("dateInput").value || "";
+      const client = document.getElementById("clientInput").value.trim() || "-";
+      const machine = document.getElementById("machineInput").value.trim() || "-";
+      const km = document.getElementById("kmInput").value;
+      const unit = document.getElementById("unitInput").value;
+      const notes = document.getElementById("notesInput").value.trim() || "-";
+      const fluids = document.getElementById("fluidsInput").value.trim();
+      const nextDue = document.getElementById("nextDueInput").value.trim();
+      const reserves = document.getElementById("reservesInput").value.trim();
+      const signer = document.getElementById("signerInput").value.trim();
+      const parts = getParts();
+
+      let y = 16;
+      try {
+        const logoData = await loadImageDataUrl("./logo-rj.PNG");
+        if (logoData) doc.addImage(logoData, "PNG", 14, 12, 18, 18);
+      } catch {}
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.setTextColor(15, 76, 129);
+      doc.text("RJ Maintenance", 36, 19);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(71, 85, 105);
+      doc.text(`Compte rendu d'intervention — ${ref}`, 36, 25);
+      doc.text(`Date : ${date}`, 196, 19, { align: "right" });
+      if (settings.tech) doc.text(`Technicien : ${settings.tech}`, 196, 25, { align: "right" });
+
+      y = 38;
+      doc.setDrawColor(203, 213, 225);
+      doc.line(14, y - 4, 196, y - 4);
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "bold");
+      doc.text(`Client / Chantier : ${client}`, 14, y);
+      doc.text(`Engin : ${machine}${km ? ` (${km} ${unit})` : ""}`, 110, y);
+      y += 9;
+
+      doc.setFont("helvetica", "bold");
+      doc.text("Diagnostic & travaux effectués", 14, y);
+      y += 5;
+      doc.setFont("helvetica", "normal");
+      const noteLines = doc.splitTextToSize(notes, 182);
+      doc.text(noteLines, 14, y);
+      y += noteLines.length * 5 + 6;
+
+      if (fluids || nextDue) {
+        doc.setFont("helvetica", "bold");
+        doc.text("Fluides & échéance", 14, y);
+        y += 5;
+        doc.setFont("helvetica", "normal");
+        if (fluids) { doc.text(`Fluides : ${fluids}`, 14, y); y += 5; }
+        if (nextDue) { doc.text(`Prochaine échéance : ${nextDue}`, 14, y); y += 5; }
+        y += 3;
+      }
+
+      if (parts.length) {
+        doc.setFont("helvetica", "bold");
+        doc.text("Pièces", 14, y);
+        y += 5;
+        doc.setFont("helvetica", "normal");
+        parts.forEach((p) => {
+          if (y > 265) { doc.addPage(); y = 18; }
+          const line = `${p.ref || "-"} | ${p.label || "-"} | Qté: ${p.qty} | PU: ${formatEur(p.pu)}${p.clientProvided ? " (Client)" : ""}`;
+          doc.text(line, 14, y);
+          y += 5;
+        });
+        y += 3;
+      }
+
+      doc.setFillColor(248, 250, 252);
+      doc.rect(14, y, 182, 16, "F");
+      doc.setFont("helvetica", "bold");
+      doc.text(`MO + Dépl. : ${formatEur(totals.sumLabor)}`, 18, y + 6.5);
+      doc.text(`Pièces HT : ${formatEur(totals.sumParts)}`, 72, y + 6.5);
+      doc.text(`Total HT : ${formatEur(totals.totalHt)}`, 122, y + 6.5);
+      doc.text(`TTC : ${formatEur(totals.totalTtc)}`, 164, y + 6.5);
+      y += 23;
+
+      if (reserves) {
+        doc.setFont("helvetica", "bold");
+        doc.text("Réserves :", 14, y);
+        doc.setFont("helvetica", "normal");
+        doc.text(reserves, 36, y);
+        y += 8;
+      }
+
+      if (hasSignature) {
+        doc.setFont("helvetica", "bold");
+        doc.text(`Signature client${signer ? ` (${signer})` : ""} :`, 14, y);
+        doc.addImage(sigCanvas.toDataURL("image/png"), "PNG", 14, y + 2, 65, 22);
+      }
+
+      doc.save(`${ref}-${client.toLowerCase().replace(/[^a-z0-9]+/gi, "-")}.pdf`);
+      showToast("PDF téléchargé");
+    });
 
     // Historique
     function renderReports() {
-      const items = loadReports();
-      reportCount.textContent = `${items.length} fiche${items.length > 1 ? "s" : ""}`;
-      if (!items.length) {
-        reportList.innerHTML = '<p class="empty">Aucun compte rendu enregistré pour le moment.</p>';
+      const q = (searchReportsInput.value || "").trim().toLowerCase();
+      const all = loadReports();
+      reportCount.textContent = `${all.length} fiche${all.length > 1 ? "s" : ""}`;
+      const filtered = all.filter((r) => !q || `${r.client} ${r.machine} ${r.date} ${r.notes}`.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        reportList.innerHTML = `<p class="empty">${all.length ? "Aucun résultat." : "Aucun compte rendu enregistré."}</p>`;
         return;
       }
-      reportList.innerHTML = items.map((r, idx) => `
-        <article class="report-item">
-          <div class="report-meta">
-            <strong>${escapeHtml(r.client)}</strong> — ${escapeHtml(r.date)} · ${escapeHtml(r.machine)}${r.km ? ` (${escapeHtml(r.km)} ${escapeHtml(r.unit)})` : ""}${r.tech ? ` · ${escapeHtml(r.tech)}` : ""}
-          </div>
-          <div>${escapeHtml(r.notes).replace(/\n/g, "<br>")}</div>
-          ${r.totals ? `<div class="report-meta" style="margin-top:6px;"><strong>Total TTC :</strong> ${formatEur(r.totals.totalTtc)} (${escapeHtml(r.paymentMethod || "")})</div>` : ""}
-          <div class="actions">
-            <button type="button" class="danger sm" onclick="deleteReport(${idx})">Supprimer</button>
-          </div>
-        </article>
-      `).join("");
+      reportList.innerHTML = filtered.map((r) => {
+        const idx = all.indexOf(r);
+        return `
+          <article class="report-item">
+            <div class="report-meta">
+              <strong>${escapeHtml(r.client)}</strong> — ${escapeHtml(r.date)} · ${escapeHtml(r.machine)}
+              ${r.totals ? ` · <strong>${formatEur(r.totals.totalTtc)}</strong>` : ""}
+            </div>
+            <div style="font-size:0.86rem;">${escapeHtml(r.notes).slice(0, 140)}${r.notes.length > 140 ? "…" : ""}</div>
+            <div class="actions">
+              <button type="button" class="sm" onclick="loadReport(${idx})">Charger</button>
+              <button type="button" class="danger sm" onclick="deleteReport(${idx})">Supprimer</button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
+
+    window.loadReport = function(index) {
+      const r = loadReports()[index];
+      if (!r) return;
+      document.getElementById("dateInput").value = r.date || "";
+      document.getElementById("clientInput").value = r.client || "";
+      document.getElementById("machineInput").value = r.machine || "";
+      document.getElementById("kmInput").value = r.km || "";
+      document.getElementById("unitInput").value = r.unit || "h";
+      document.getElementById("notesInput").value = r.notes || "";
+      document.getElementById("hoursInput").value = r.hours ?? 0;
+      document.getElementById("rateInput").value = r.rate ?? 65;
+      document.getElementById("travelInput").value = r.travel ?? 0;
+      document.getElementById("feesInput").value = r.fees ?? 0;
+      document.getElementById("fluidsInput").value = r.fluids || "";
+      document.getElementById("nextDueInput").value = r.nextDue || "";
+      document.getElementById("discountInput").value = r.discount ?? 0;
+      document.getElementById("vatInput").value = r.vat ?? 0;
+      document.getElementById("paymentMethodInput").value = r.paymentMethod || "Virement";
+      document.getElementById("dueDateInput").value = r.dueDate || "";
+      document.getElementById("reservesInput").value = r.reserves || "";
+      document.getElementById("signerInput").value = r.signer || "";
+      partsBody.innerHTML = "";
+      (r.parts || []).forEach((p) => addPartRow(p));
+      currentPhotos = Array.isArray(r.photos) ? [...r.photos] : [];
+      renderPhotos();
+      clearSignature();
+      if (r.signature) {
+        const img = new Image();
+        img.onload = () => { sigCtx.drawImage(img, 0, 0); hasSignature = true; };
+        img.src = r.signature;
+      }
+      calculateTotals();
+      document.getElementById("draftStatus").textContent = "Chargée";
+      showToast("Fiche chargée dans le formulaire");
+    };
 
     window.deleteReport = function(index) {
       const items = loadReports();
       items.splice(index, 1);
       saveReports(items);
       renderReports();
+      showToast("Fiche supprimée");
     };
 
-    photosInput.addEventListener("change", () => {
-      currentPhotos = [];
-      photoPreview.innerHTML = "";
-      const files = Array.from(photosInput.files || []).slice(0, 4);
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          currentPhotos.push(reader.result);
-          const img = document.createElement("img");
-          img.src = reader.result;
-          photoPreview.appendChild(img);
-        };
-        reader.readAsDataURL(file);
-      });
-    });
+    searchReportsInput.addEventListener("input", renderReports);
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -625,6 +950,7 @@
         unit: document.getElementById("unitInput").value,
         notes: document.getElementById("notesInput").value.trim(),
         tech: settings.tech || "",
+        photos: [...currentPhotos],
         hours: parseFloat(document.getElementById("hoursInput").value) || 0,
         rate: parseFloat(document.getElementById("rateInput").value) || 0,
         travel: parseFloat(document.getElementById("travelInput").value) || 0,
@@ -642,29 +968,30 @@
         signature: hasSignature ? sigCanvas.toDataURL("image/png") : ""
       });
       saveReports(items);
-      form.reset();
-      partsBody.innerHTML = "";
-      currentPhotos = [];
-      photoPreview.innerHTML = "";
-      clearSignature();
-      document.getElementById("dateInput").valueAsDate = new Date();
-      calculateTotals();
+      resetFormState();
       renderReports();
+      showToast("Compte rendu enregistré");
     });
 
-    document.getElementById("resetFormBtn").addEventListener("click", () => {
+    function resetFormState() {
       form.reset();
       partsBody.innerHTML = "";
       currentPhotos = [];
-      photoPreview.innerHTML = "";
+      renderPhotos();
       clearSignature();
+      document.getElementById("dateInput").valueAsDate = new Date();
+      document.getElementById("draftStatus").textContent = "Brouillon";
       calculateTotals();
-    });
+    }
+
+    document.getElementById("resetFormBtn").addEventListener("click", resetFormState);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
 
     document.getElementById("clearAllBtn").addEventListener("click", () => {
       if (confirm("Effacer tous les comptes rendus ?")) {
         saveReports([]);
         renderReports();
+        showToast("Historique vidé");
       }
     });
 
@@ -675,17 +1002,18 @@
     });
 
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      const settings = loadSettings();
-      settings.tech = techInput.value.trim();
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      renderReports();
+      const s = loadSettings();
+      s.tech = techInput.value.trim();
+      s.email = emailInput.value.trim();
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+      showToast("Réglages enregistrés");
     });
 
     toggleThemeBtn.addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark-mode");
-      const settings = loadSettings();
-      settings.darkMode = isDark;
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      const s = loadSettings();
+      s.darkMode = isDark;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
       toggleThemeBtn.textContent = isDark ? "Mode clair" : "Mode sombre";
     });
 
@@ -697,18 +1025,16 @@
       a.download = "rj-maintenance-comptes-rendus.json";
       a.click();
       URL.revokeObjectURL(url);
+      showToast("Export JSON téléchargé");
     });
 
-    // Initialisation
+    // Init
     const initialSettings = loadSettings();
-    if (initialSettings.darkMode) {
-      document.body.classList.add("dark-mode");
-      toggleThemeBtn.textContent = "Mode clair";
-    }
-    if (initialSettings.tech) {
-      techInput.value = initialSettings.tech;
-    }
+    if (initialSettings.darkMode) { document.body.classList.add("dark-mode"); toggleThemeBtn.textContent = "Mode clair"; }
+    if (initialSettings.tech) techInput.value = initialSettings.tech;
+    if (initialSettings.email) emailInput.value = initialSettings.email;
     document.getElementById("dateInput").valueAsDate = new Date();
+    updateDocRef();
     calculateTotals();
     renderReports();
   </script>
