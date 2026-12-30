@@ -32,7 +32,7 @@
       --shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.45);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -180,6 +180,7 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+      white-space: nowrap;
     }
 
     .grid-2 {
@@ -187,18 +188,10 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    .input-group {
-      display: flex;
+    .grid-km {
+      display: grid;
+      grid-template-columns: 1fr 84px;
       gap: 8px;
-    }
-    .input-group select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.9rem;
-      font-family: inherit;
     }
     @media (max-width: 560px) {
       .grid-2 { grid-template-columns: 1fr; }
@@ -210,7 +203,7 @@
       color: var(--muted);
       margin-bottom: 5px;
     }
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
@@ -225,9 +218,23 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
-    textarea { min-height: 112px; resize: vertical; }
+    textarea { min-height: 98px; resize: vertical; }
     .field { margin-bottom: 13px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .photo-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .photo-preview img {
+      width: 84px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
 
     .settings-panel { display: none; }
     .settings-panel.open { display: block; }
@@ -256,7 +263,15 @@
     }
     .check-row input[type="checkbox"] { width: auto; margin: 0; }
 
-    .search-row { margin-bottom: 12px; }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      .filter-row { grid-template-columns: 1fr; }
+    }
     .history-list {
       display: flex;
       flex-direction: column;
@@ -299,9 +314,9 @@
     /* Impression / PDF */
     #printArea { display: none; }
     .print-watermark { display: none; }
-    @page { margin: 14mm; }
+    @page { margin: 12mm; }
     @media print {
-      *, *::before, *::after {
+      * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -325,13 +340,13 @@
         display: block !important;
         position: relative;
         z-index: 1;
-        padding: 8px;
+        padding: 4px;
       }
       .pdf-box {
         border: 2px solid #0f172a;
         border-radius: 8px;
-        padding: 22px;
-        background: rgba(255, 255, 255, 0.92);
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.94);
       }
       .pdf-header {
         display: flex;
@@ -340,37 +355,51 @@
         gap: 12px;
         border-bottom: 1px solid #cbd5e1;
         padding-bottom: 12px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
-      .pdf-box h1 { margin: 0 0 4px; font-size: 1.35rem; }
-      .pdf-sub { color: #475569; font-size: 0.9rem; }
-      .pdf-brand { text-align: right; font-size: 0.88rem; line-height: 1.35; }
+      .pdf-box h1 { margin: 0 0 4px; font-size: 1.3rem; }
+      .pdf-sub { color: #475569; font-size: 0.88rem; }
+      .pdf-brand { text-align: right; font-size: 0.86rem; line-height: 1.35; }
       .pdf-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-bottom: 16px;
-        font-size: 0.95rem;
+        gap: 8px 12px;
+        margin-bottom: 14px;
+        font-size: 0.92rem;
       }
-      .pdf-box ul { margin: 6px 0 16px; padding-left: 20px; }
-      .pdf-obs {
+      .pdf-section {
         border-top: 1px solid #cbd5e1;
-        padding-top: 12px;
-        margin-bottom: 18px;
-        font-size: 0.95rem;
+        padding-top: 10px;
+        margin-bottom: 12px;
+        font-size: 0.92rem;
       }
-      .pdf-mentions { font-size: 0.82rem; color: #475569; margin-bottom: 18px; }
+      .pdf-box ul { margin: 6px 0 0; padding-left: 20px; }
+      .pdf-photos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .pdf-photos img {
+        width: 170px;
+        height: 120px;
+        object-fit: cover;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+      }
+      .pdf-accept { font-size: 0.86rem; font-weight: 600; margin-top: 10px; }
+      .pdf-mentions { font-size: 0.8rem; color: #475569; margin-top: 12px; }
       .pdf-sign {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 24px;
-        margin-top: 24px;
-        font-size: 0.9rem;
+        margin-top: 22px;
+        font-size: 0.88rem;
       }
       .sign-box {
         border-top: 1px dashed #64748b;
         padding-top: 8px;
-        min-height: 64px;
+        min-height: 62px;
       }
     }
   </style>
@@ -379,543 +408,4 @@
   <img src="./logo-rj.PNG" alt="" id="printWatermark" class="print-watermark active-watermark" />
 
   <header>
-    <div class="header-inner">
-      <div class="brand-block">
-        <img src="./logo-rj.PNG" alt="Logo RJ Maintenance" class="brand-logo" />
-        <div>
-          <h1 class="brand-title">RJ Maintenance</h1>
-          <div class="brand-sub">Comptes rendus d'intervention — Véhicules &amp; engins de chantier</div>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <button
-          type="button"
-          id="gearBtn"
-          class="gear-btn"
-          title="Options, historique et réglages"
-          aria-expanded="false"
-          onclick="togglePanel()"
-        >
-          ⚙️ Options (<span id="countHeader">0</span>)
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="mainLayout">
-    <section class="card">
-      <div class="card-head">
-        <h2 id="formTitle">Nouveau compte rendu</h2>
-        <span class="badge">Suivi parc &amp; client</span>
-      </div>
-      <form id="crForm" onsubmit="enregistrerCR(event)">
-        <input type="hidden" id="editId" />
-        <div class="grid-2">
-          <div class="field">
-            <label for="marque">Marque &amp; modèle *</label>
-            <input id="marque" required placeholder="Ex. Renault Clio 4, Manitou..." />
-          </div>
-          <div class="field">
-            <label for="immat">Immatriculation / N° parc</label>
-            <input id="immat" placeholder="Ex. AB-123-CD" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label for="km">Kilométrage / Heures *</label>
-            <div class="input-group">
-              <input id="km" type="number" min="0" step="any" required placeholder="Ex. 142500" />
-              <select id="kmUnit" aria-label="Unité">
-                <option value="km">km</option>
-                <option value="h">heures</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="date">Date &amp; heure *</label>
-            <input id="date" type="datetime-local" required />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="reparations">Réparations effectuées (1 par ligne) *</label>
-          <textarea id="reparations" required placeholder="Ex. Vidange moteur + filtre huile&#10;Remplacement plaquettes avant&#10;Contrôle faisceau"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="observations">Observations / pièces à prévoir</label>
-          <input id="observations" placeholder="Ex. Pneus arrière à surveiller au prochain passage" />
-        </div>
-
-        <div class="actions">
-          <button type="submit" class="primary">Enregistrer la fiche</button>
-          <button type="button" class="success" onclick="enregistrerEtImprimer()">Enregistrer &amp; PDF</button>
-          <button type="button" onclick="reinitialiserForm()">Vider</button>
-        </div>
-        <div id="formStatus" class="status-note"></div>
-      </form>
-    </section>
-
-    <section id="settingsPanel" class="card settings-panel" aria-label="Options et historique">
-      <div class="card-head">
-        <h2>Options &amp; gestion</h2>
-        <span class="badge">Privé (non imprimé)</span>
-      </div>
-
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="tab-history" onclick="switchTab('tab-history')">
-          Historique (<span id="count">0</span>)
-        </button>
-        <button type="button" class="tab-btn" data-tab="tab-company" onclick="switchTab('tab-company')">
-          Entreprise &amp; PDF
-        </button>
-        <button type="button" class="tab-btn" data-tab="tab-data" onclick="switchTab('tab-data')">
-          Données
-        </button>
-      </div>
-
-      <div id="tab-history" class="tab-content active">
-        <div class="search-row">
-          <input id="search" type="search" placeholder="Rechercher marque, immat, réparation..." oninput="rendreListe()" />
-        </div>
-        <div id="historyList" class="history-list"></div>
-      </div>
-
-      <div id="tab-company" class="tab-content">
-        <div class="field">
-          <label for="companyName">Nom commercial</label>
-          <input id="companyName" placeholder="Ex. RJ Maintenance" />
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="companyPhone">Téléphone</label>
-            <input id="companyPhone" placeholder="Ex. 0694..." />
-          </div>
-          <div class="field">
-            <label for="companyZone">Zone / Ville</label>
-            <input id="companyZone" placeholder="Ex. Cayenne / Guyane" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="companyLegal">SIRET / Statut / Mentions</label>
-          <input id="companyLegal" placeholder="Ex. Micro-entreprise — SIRET à compléter" />
-        </div>
-        <label class="check-row">
-          <input type="checkbox" id="optDarkMode" />
-          Mode sombre à l'écran (désactivé en présentation par défaut)
-        </label>
-        <label class="check-row">
-          <input type="checkbox" id="optWatermark" checked />
-          Afficher le filigrane logo sur le PDF
-        </label>
-        <label class="check-row">
-          <input type="checkbox" id="optSignatures" checked />
-          Afficher les blocs de signature sur le PDF
-        </label>
-        <div class="actions">
-          <button type="button" class="primary" onclick="sauvegarderParametres()">Enregistrer les réglages</button>
-        </div>
-        <div id="settingsStatus" class="status-note"></div>
-      </div>
-
-      <div id="tab-data" class="tab-content">
-        <p class="item-meta" style="margin-top:0;">
-          Sauvegarde locale dans le navigateur. Pense à exporter un JSON avant un changement de poste ou de navigateur.
-        </p>
-        <div class="actions">
-          <button type="button" onclick="exporterJSON()">Exporter JSON</button>
-          <label class="btn-label">
-            Importer JSON
-            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importerJSON(event)" />
-          </label>
-        </div>
-        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
-        <div class="actions">
-          <button type="button" class="danger" onclick="viderToutHistorique()">Supprimer tout l'historique</button>
-        </div>
-        <div id="dataStatus" class="status-note"></div>
-      </div>
-    </section>
-  </main>
-
-  <div id="printArea"></div>
-
-  <script>
-    const STORAGE_KEY = "cr_vehicules_v1";
-    const SETTINGS_KEY = "cr_vehicules_settings_v1";
-
-    const DEFAULT_SETTINGS = {
-      name: "RJ Maintenance",
-      phone: "",
-      zone: "",
-      legal: "",
-      darkMode: false,
-      watermark: true,
-      signatures: true
-    };
-
-    function notify(elementId, message) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      el.textContent = message;
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => { el.textContent = ""; }, 2800);
-    }
-
-    function chargerParametres() {
-      try {
-        return { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}) };
-      } catch {
-        return { ...DEFAULT_SETTINGS };
-      }
-    }
-
-    function appliquerParametresUI() {
-      const s = chargerParametres();
-      document.getElementById("companyName").value = s.name;
-      document.getElementById("companyPhone").value = s.phone;
-      document.getElementById("companyZone").value = s.zone;
-      document.getElementById("companyLegal").value = s.legal;
-      document.getElementById("optDarkMode").checked = Boolean(s.darkMode);
-      document.getElementById("optWatermark").checked = Boolean(s.watermark);
-      document.getElementById("optSignatures").checked = Boolean(s.signatures);
-      document.body.classList.toggle("dark-mode", Boolean(s.darkMode));
-      document.getElementById("printWatermark").classList.toggle("active-watermark", Boolean(s.watermark));
-    }
-
-    function sauvegarderParametres() {
-      const settings = {
-        name: document.getElementById("companyName").value.trim() || "RJ Maintenance",
-        phone: document.getElementById("companyPhone").value.trim(),
-        zone: document.getElementById("companyZone").value.trim(),
-        legal: document.getElementById("companyLegal").value.trim(),
-        darkMode: document.getElementById("optDarkMode").checked,
-        watermark: document.getElementById("optWatermark").checked,
-        signatures: document.getElementById("optSignatures").checked
-      };
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      appliquerParametresUI();
-      notify("settingsStatus", "Réglages enregistrés.");
-    }
-
-    function togglePanel() {
-      const panel = document.getElementById("settingsPanel");
-      const main = document.getElementById("mainLayout");
-      const btn = document.getElementById("gearBtn");
-      const isOpen = panel.classList.toggle("open");
-      main.classList.toggle("panel-open", isOpen);
-      btn.classList.toggle("active", isOpen);
-      btn.setAttribute("aria-expanded", String(isOpen));
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
-      document.querySelectorAll(".tab-content").forEach(c => c.classList.toggle("active", c.id === tabId));
-    }
-
-    function chargerDonnees() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function sauvegarderDonnees(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function dateLocaleInput() {
-      const now = new Date();
-      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      return now.toISOString().slice(0, 16);
-    }
-
-    function formaterDate(val) {
-      if (!val) return "";
-      const d = new Date(val);
-      return isNaN(d) ? val : d.toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
-    }
-
-    function formaterMesure(val, unit = "km") {
-      const n = Number(val);
-      const suffix = unit === "h" ? " h" : " km";
-      return Number.isFinite(n) ? n.toLocaleString("fr-FR") + suffix : `${val}${suffix}`;
-    }
-
-    function echappementHTML(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function lireFormulaire() {
-      const id = document.getElementById("editId").value || String(Date.now());
-      const marque = document.getElementById("marque").value.trim();
-      const immat = document.getElementById("immat").value.trim().toUpperCase();
-      const km = document.getElementById("km").value.trim();
-      const kmUnit = document.getElementById("kmUnit").value || "km";
-      const date = document.getElementById("date").value;
-      const reparations = document.getElementById("reparations").value
-        .split("\n")
-        .map(s => s.trim())
-        .filter(Boolean);
-      const observations = document.getElementById("observations").value.trim();
-
-      if (!marque || !km || reparations.length === 0) return null;
-      return { id, marque, immat, km, kmUnit, date, reparations, observations };
-    }
-
-    function enregistrerCR(e) {
-      if (e) e.preventDefault();
-      const entry = lireFormulaire();
-      if (!entry) {
-        document.getElementById("crForm").reportValidity();
-        return null;
-      }
-
-      const list = chargerDonnees();
-      const idx = list.findIndex(x => x.id === entry.id);
-      if (idx >= 0) list[idx] = entry;
-      else list.unshift(entry);
-
-      sauvegarderDonnees(list);
-      reinitialiserForm();
-      rendreListe();
-      notify("formStatus", "Fiche enregistrée.");
-      return entry;
-    }
-
-    function enregistrerEtImprimer() {
-      const saved = enregistrerCR(null);
-      if (saved) exporterPDF(saved.id);
-    }
-
-    function modifierCR(id) {
-      const entry = chargerDonnees().find(x => x.id === id);
-      if (!entry) return;
-      document.getElementById("editId").value = entry.id;
-      document.getElementById("marque").value = entry.marque;
-      document.getElementById("immat").value = entry.immat || "";
-      document.getElementById("km").value = entry.km;
-      document.getElementById("kmUnit").value = entry.kmUnit || "km";
-      document.getElementById("date").value = entry.date || dateLocaleInput();
-      document.getElementById("reparations").value = (entry.reparations || []).join("\n");
-      document.getElementById("observations").value = entry.observations || "";
-      document.getElementById("formTitle").textContent = "Modifier le compte rendu";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function supprimerCR(id) {
-      if (!confirm("Supprimer ce compte rendu ?")) return;
-      const list = chargerDonnees().filter(x => x.id !== id);
-      sauvegarderDonnees(list);
-      rendreListe();
-    }
-
-    function viderToutHistorique() {
-      if (!confirm("Supprimer définitivement tous les comptes rendus enregistrés ?")) return;
-      sauvegarderDonnees([]);
-      rendreListe();
-      notify("dataStatus", "Historique vidé.");
-    }
-
-    function reinitialiserForm() {
-      document.getElementById("crForm").reset();
-      document.getElementById("editId").value = "";
-      document.getElementById("kmUnit").value = "km";
-      document.getElementById("date").value = dateLocaleInput();
-      document.getElementById("formTitle").textContent = "Nouveau compte rendu";
-    }
-
-    async function copierResume(id) {
-      const entry = chargerDonnees().find(x => x.id === id);
-      if (!entry) return;
-      const s = chargerParametres();
-      const labelMesure = entry.kmUnit === "h" ? "Heures" : "Kilométrage";
-      const lines = [
-        `${s.name} — Compte rendu d'intervention`,
-        `Véhicule / engin : ${entry.marque}${entry.immat ? ` (${entry.immat})` : ""}`,
-        `${labelMesure} : ${formaterMesure(entry.km, entry.kmUnit)}`,
-        `Date : ${formaterDate(entry.date)}`,
-        `Travaux :`,
-        ...(entry.reparations || []).map(r => `- ${r}`)
-      ];
-      if (entry.observations) lines.push(`Observations : ${entry.observations}`);
-      const text = lines.join("\n");
-
-      try {
-        await navigator.clipboard.writeText(text);
-        notify("formStatus", "Résumé copié dans le presse-papiers.");
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-        notify("formStatus", "Résumé copié.");
-      }
-    }
-
-    function exporterPDF(id) {
-      const entry = chargerDonnees().find(x => x.id === id);
-      if (!entry) return;
-      const s = chargerParametres();
-
-      document.getElementById("printWatermark").classList.toggle("active-watermark", Boolean(s.watermark));
-
-      const repsHTML = (entry.reparations || [])
-        .map(r => `<li>${echappementHTML(r)}</li>`)
-        .join("");
-
-      const brandLines = [
-        `<strong>${echappementHTML(s.name)}</strong>`,
-        s.phone ? echappementHTML(s.phone) : "",
-        s.zone ? echappementHTML(s.zone) : ""
-      ].filter(Boolean).join("<br>");
-
-      const signHTML = s.signatures
-        ? `
-          <div class="pdf-sign">
-            <div class="sign-box">Signature intervenant</div>
-            <div class="sign-box">Signature / cachet client</div>
-          </div>
-        `
-        : "";
-
-      const labelMesure = entry.kmUnit === "h" ? "Heures moteur" : "Kilométrage";
-
-      document.getElementById("printArea").innerHTML = `
-        <div class="pdf-box">
-          <div class="pdf-header">
-            <div>
-              <h1>Compte rendu d'intervention</h1>
-              <div class="pdf-sub">Édité le ${new Date().toLocaleDateString("fr-FR")}</div>
-            </div>
-            <div class="pdf-brand">${brandLines}</div>
-          </div>
-          <div class="pdf-grid">
-            <div><strong>Véhicule / engin :</strong> ${echappementHTML(entry.marque)}</div>
-            <div><strong>Immatriculation / Parc :</strong> ${echappementHTML(entry.immat || "—")}</div>
-            <div><strong>${labelMesure} :</strong> ${echappementHTML(formaterMesure(entry.km, entry.kmUnit))}</div>
-            <div><strong>Date intervention :</strong> ${echappementHTML(formaterDate(entry.date))}</div>
-          </div>
-          <strong>Réparations effectuées :</strong>
-          <ul>${repsHTML}</ul>
-          <div class="pdf-obs">
-            <strong>Observations / pièces à prévoir :</strong> ${echappementHTML(entry.observations || "Aucune observation particulière.")}
-          </div>
-          ${s.legal ? `<div class="pdf-mentions">${echappementHTML(s.legal)}</div>` : ""}
-          ${signHTML}
-        </div>
-      `;
-      window.print();
-    }
-
-    function exporterJSON() {
-      const data = chargerDonnees();
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `comptes_rendus_rj_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      notify("dataStatus", "Export JSON téléchargé.");
-    }
-
-    function importerJSON(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(reader.result);
-          if (!Array.isArray(imported)) throw new Error("Format invalide");
-          const current = chargerDonnees();
-          const map = new Map(current.map(item => [item.id, item]));
-          for (const item of imported) {
-            if (item && item.id && item.marque) map.set(item.id, item);
-          }
-          const merged = Array.from(map.values()).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-          sauvegarderDonnees(merged);
-          rendreListe();
-          notify("dataStatus", "Import JSON terminé.");
-        } catch {
-          notify("dataStatus", "Fichier JSON invalide.");
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = "";
-    }
-
-    function rendreListe() {
-      const all = chargerDonnees();
-      document.getElementById("countHeader").textContent = all.length;
-
-      const q = (document.getElementById("search").value || "").toLowerCase().trim();
-      const list = all.filter(item => {
-        if (!q) return true;
-        const hay = [
-          item.marque,
-          item.immat,
-          item.km,
-          ...(item.reparations || []),
-          item.observations
-        ].join(" ").toLowerCase();
-        return hay.includes(q);
-      });
-
-      document.getElementById("count").textContent = list.length;
-      const container = document.getElementById("historyList");
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="empty">Aucun compte rendu enregistré.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(item => `
-        <article class="item" data-id="${echappementHTML(item.id)}">
-          <div class="item-top">
-            <div class="item-title">${echappementHTML(item.marque)} ${item.immat ? `· ${echappementHTML(item.immat)}` : ""}</div>
-            <div class="item-meta">${echappementHTML(formaterMesure(item.km, item.kmUnit))}</div>
-          </div>
-          <div class="item-meta">${echappementHTML(formaterDate(item.date))}</div>
-          <ul class="item-reps">
-            ${(item.reparations || []).map(r => `<li>${echappementHTML(r)}</li>`).join("")}
-          </ul>
-          ${item.observations ? `<div class="item-meta" style="margin-bottom:8px;">Note : ${echappementHTML(item.observations)}</div>` : ""}
-          <div class="actions">
-            <button type="button" class="success" data-action="pdf">PDF / Imprimer</button>
-            <button type="button" data-action="copy">Copier texte</button>
-            <button type="button" data-action="edit">Modifier</button>
-            <button type="button" class="danger" data-action="delete">Supprimer</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    document.getElementById("historyList").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-action]");
-      if (!btn) return;
-      const card = btn.closest("[data-id]");
-      const id = card?.dataset.id;
-      if (!id) return;
-      const action = btn.dataset.action;
-      if (action === "pdf") exporterPDF(id);
-      else if (action === "copy") copierResume(id);
-      else if (action === "edit") modifierCR(id);
-      else if (action === "delete") supprimerCR(id);
-    });
-
-    document.getElementById("date").value = dateLocaleInput();
-    appliquerParametresUI();
-    rendreListe();
-  </script>
-</body>
-</html>
+    <div class="header-inner
