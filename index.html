@@ -93,6 +93,11 @@
       align-items: center;
       gap: 6px;
     }
+    button.sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
     button:hover, .btn-label:hover { border-color: var(--accent); }
     button.primary { background: var(--accent); color: #fff; border-color: transparent; }
     button.success { background: var(--success); color: #fff; border-color: transparent; }
@@ -133,8 +138,12 @@
       color: var(--accent);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .grid-km { display: grid; grid-template-columns: 1fr 84px; gap: 8px; }
-    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
     label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     input, textarea, select {
       width: 100%;
@@ -151,6 +160,94 @@
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .photo-preview img { width: 92px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+
+    /* Blocs dépliables */
+    details.block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+    }
+    details.block summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      list-style: none;
+    }
+    details.block[open] summary {
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    /* Tableau pièces */
+    .parts-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.88rem;
+    }
+    .parts-table th, .parts-table td {
+      border: 1px solid var(--border);
+      padding: 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .parts-table th {
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .parts-table input[type="text"],
+    .parts-table input[type="number"] {
+      padding: 6px 8px;
+      font-size: 0.86rem;
+      border-radius: 6px;
+    }
+    .parts-table input[type="checkbox"] {
+      width: auto;
+      transform: scale(1.15);
+    }
+    .parts-table td:last-child,
+    .parts-table td:nth-child(5) {
+      text-align: center;
+      width: 56px;
+    }
+
+    /* Totaux */
+    .totals-box {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 720px) { .totals-box { grid-template-columns: repeat(2, 1fr); } }
+    .total-item { text-align: center; }
+    .total-item small { display: block; font-size: 0.75rem; color: var(--muted); }
+    .total-item strong { font-size: 0.96rem; color: var(--accent); }
+
+    /* Signature */
+    .sig-canvas {
+      width: 100%;
+      max-width: 420px;
+      height: 120px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      touch-action: none;
+      display: block;
+      margin-bottom: 8px;
+      cursor: crosshair;
+    }
+
     .settings-panel { display: none; }
     .settings-panel.open { display: block; }
     .settings-section {
@@ -230,6 +327,52 @@
           <input type="file" id="photosInput" accept="image/*" multiple />
           <div class="photo-preview" id="photoPreview"></div>
         </div>
+
+        <details class="block" open>
+          <summary>Main-d'œuvre, déplacement &amp; fluides</summary>
+          <div class="grid-4">
+            <div class="field"><label for="hoursInput">Temps passé (h)</label><input type="number" id="hoursInput" min="0" step="0.25" value="0" class="calc-trigger" /></div>
+            <div class="field"><label for="rateInput">Taux horaire HT (€)</label><input type="number" id="rateInput" min="0" step="0.5" value="65" class="calc-trigger" /></div>
+            <div class="field"><label for="travelInput">Déplacement HT (€)</label><input type="number" id="travelInput" min="0" step="0.5" value="0" class="calc-trigger" /></div>
+            <div class="field"><label for="feesInput">Frais annexes HT (€)</label><input type="number" id="feesInput" min="0" step="0.5" value="0" class="calc-trigger" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="fluidsInput">Fluides / Hydraulique</label><input type="text" id="fluidsInput" placeholder="Ex. HLP 46 — 20 L, 15W40 — 8 L" /></div>
+            <div class="field"><label for="nextDueInput">Prochaine échéance</label><input type="text" id="nextDueInput" placeholder="Ex. 1500 h ou 30/06/2027" /></div>
+          </div>
+        </details>
+
+        <details class="block" open>
+          <summary>Pièces &amp; facturation</summary>
+          <div class="actions"><button type="button" class="sm" id="addPartBtn">+ Ajouter une ligne pièce</button></div>
+          <table class="parts-table">
+            <thead><tr><th>Réf.</th><th>Désignation</th><th>Qté</th><th>PU HT</th><th>Client</th><th></th></tr></thead>
+            <tbody id="partsBody"></tbody>
+          </table>
+          <div class="grid-4">
+            <div class="field"><label for="discountInput">Remise (%)</label><input type="number" id="discountInput" min="0" max="100" step="0.5" value="0" class="calc-trigger" /></div>
+            <div class="field"><label for="vatInput">TVA (%)</label><input type="number" id="vatInput" min="0" max="30" step="0.5" value="0" class="calc-trigger" /></div>
+            <div class="field"><label for="paymentMethodInput">Règlement</label><select id="paymentMethodInput"><option>Virement</option><option>Chèque</option><option>Espèces</option><option>Carte</option></select></div>
+            <div class="field"><label for="dueDateInput">Échéance</label><input type="date" id="dueDateInput" /></div>
+          </div>
+          <div class="totals-box">
+            <div class="total-item"><small>MO + Dépl.</small><strong id="sumLabor">0,00 €</strong></div>
+            <div class="total-item"><small>Pièces HT</small><strong id="sumParts">0,00 €</strong></div>
+            <div class="total-item"><small>Total HT</small><strong id="sumHt">0,00 €</strong></div>
+            <div class="total-item"><small>TVA</small><strong id="sumVat">0,00 €</strong></div>
+            <div class="total-item"><small>Total TTC</small><strong id="sumTtc">0,00 €</strong></div>
+          </div>
+        </details>
+
+        <details class="block">
+          <summary>Réserves &amp; signature client</summary>
+          <div class="field"><label for="reservesInput">Réserves / Pièces à prévoir</label><input type="text" id="reservesInput" placeholder="Ex. Flexible bras secondaire à remplacer" /></div>
+          <div class="grid-2">
+            <div class="field"><label for="signerInput">Signataire client</label><input type="text" id="signerInput" placeholder="Ex. Chef de chantier" /></div>
+            <div class="field"><label>Signature</label><canvas id="sigCanvas" class="sig-canvas" width="420" height="120"></canvas><button type="button" class="sm" id="clearSigBtn">Effacer signature</button></div>
+          </div>
+        </details>
+
         <div class="actions">
           <button type="submit" class="primary">Enregistrer</button>
           <button type="button" id="resetFormBtn">Réinitialiser</button>
@@ -273,15 +416,31 @@
     const toggleSettingsBtn = document.getElementById("toggleSettingsBtn");
     const toggleThemeBtn = document.getElementById("toggleThemeBtn");
     const techInput = document.getElementById("techInput");
+    const partsBody = document.getElementById("partsBody");
+    const addPartBtn = document.getElementById("addPartBtn");
+    const sigCanvas = document.getElementById("sigCanvas");
+    const clearSigBtn = document.getElementById("clearSigBtn");
+    const sigCtx = sigCanvas.getContext("2d");
 
     let currentPhotos = [];
+    let hasSignature = false;
+    let isDrawing = false;
+
+    function formatEur(val) {
+      return val.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function loadReports() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
     }
 
     function saveReports(items) {
@@ -289,13 +448,127 @@
     }
 
     function loadSettings() {
-      try {
-        return JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"); }
+      catch { return {}; }
     }
 
+    // Pièces & Calculs
+    function addPartRow(data = {}) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="part-ref" placeholder="Réf." value="${escapeHtml(data.ref || "")}" /></td>
+        <td><input type="text" class="part-label" placeholder="Désignation" value="${escapeHtml(data.label || "")}" /></td>
+        <td><input type="number" class="part-qty calc-trigger" min="0" step="1" value="${data.qty ?? 1}" /></td>
+        <td><input type="number" class="part-pu calc-trigger" min="0" step="0.01" value="${data.pu ?? 0}" /></td>
+        <td><input type="checkbox" class="part-client calc-trigger" ${data.clientProvided ? "checked" : ""} title="Fourni par le client" /></td>
+        <td><button type="button" class="sm danger remove-part-btn">×</button></td>
+      `;
+      tr.querySelector(".remove-part-btn").addEventListener("click", () => {
+        tr.remove();
+        calculateTotals();
+      });
+      tr.querySelectorAll(".calc-trigger").forEach((el) => {
+        el.addEventListener("input", calculateTotals);
+        el.addEventListener("change", calculateTotals);
+      });
+      partsBody.appendChild(tr);
+      calculateTotals();
+    }
+
+    function getParts() {
+      return Array.from(partsBody.querySelectorAll("tr")).map((tr) => ({
+        ref: tr.querySelector(".part-ref").value.trim(),
+        label: tr.querySelector(".part-label").value.trim(),
+        qty: parseFloat(tr.querySelector(".part-qty").value) || 0,
+        pu: parseFloat(tr.querySelector(".part-pu").value) || 0,
+        clientProvided: tr.querySelector(".part-client").checked
+      })).filter((p) => p.ref || p.label || p.pu > 0);
+    }
+
+    function calculateTotals() {
+      const hours = parseFloat(document.getElementById("hoursInput").value) || 0;
+      const rate = parseFloat(document.getElementById("rateInput").value) || 0;
+      const travel = parseFloat(document.getElementById("travelInput").value) || 0;
+      const fees = parseFloat(document.getElementById("feesInput").value) || 0;
+      const discountPct = parseFloat(document.getElementById("discountInput").value) || 0;
+      const vatPct = parseFloat(document.getElementById("vatInput").value) || 0;
+
+      const sumLabor = hours * rate + travel + fees;
+      let sumParts = 0;
+      partsBody.querySelectorAll("tr").forEach((tr) => {
+        if (tr.querySelector(".part-client").checked) return;
+        const qty = parseFloat(tr.querySelector(".part-qty").value) || 0;
+        const pu = parseFloat(tr.querySelector(".part-pu").value) || 0;
+        sumParts += qty * pu;
+      });
+
+      const subHt = sumLabor + sumParts;
+      const totalHt = subHt * (1 - Math.min(Math.max(discountPct, 0), 100) / 100);
+      const totalVat = totalHt * (Math.max(vatPct, 0) / 100);
+      const totalTtc = totalHt + totalVat;
+
+      document.getElementById("sumLabor").textContent = formatEur(sumLabor);
+      document.getElementById("sumParts").textContent = formatEur(sumParts);
+      document.getElementById("sumHt").textContent = formatEur(totalHt);
+      document.getElementById("sumVat").textContent = formatEur(totalVat);
+      document.getElementById("sumTtc").textContent = formatEur(totalTtc);
+
+      return { sumLabor, sumParts, totalHt, totalVat, totalTtc };
+    }
+
+    addPartBtn.addEventListener("click", () => addPartRow());
+    document.querySelectorAll(".calc-trigger").forEach((el) => {
+      el.addEventListener("input", calculateTotals);
+      el.addEventListener("change", calculateTotals);
+    });
+
+    // Signature
+    sigCtx.lineWidth = 2;
+    sigCtx.lineCap = "round";
+    sigCtx.strokeStyle = "#0f172a";
+
+    function getCanvasPos(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      const scaleX = sigCanvas.width / rect.width;
+      const scaleY = sigCanvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      isDrawing = true;
+      hasSignature = true;
+      const pos = getCanvasPos(e);
+      sigCtx.beginPath();
+      sigCtx.moveTo(pos.x, pos.y);
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      sigCtx.lineTo(pos.x, pos.y);
+      sigCtx.stroke();
+    }
+
+    function stopDraw() { isDrawing = false; }
+
+    sigCanvas.addEventListener("mousedown", startDraw);
+    sigCanvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", stopDraw);
+    sigCanvas.addEventListener("touchstart", startDraw, { passive: false });
+    sigCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", stopDraw);
+
+    function clearSignature() {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      hasSignature = false;
+    }
+    clearSigBtn.addEventListener("click", clearSignature);
+
+    // Historique
     function renderReports() {
       const items = loadReports();
       reportCount.textContent = `${items.length} fiche${items.length > 1 ? "s" : ""}`;
@@ -309,19 +582,12 @@
             <strong>${escapeHtml(r.client)}</strong> — ${escapeHtml(r.date)} · ${escapeHtml(r.machine)}${r.km ? ` (${escapeHtml(r.km)} ${escapeHtml(r.unit)})` : ""}${r.tech ? ` · ${escapeHtml(r.tech)}` : ""}
           </div>
           <div>${escapeHtml(r.notes).replace(/\n/g, "<br>")}</div>
+          ${r.totals ? `<div class="report-meta" style="margin-top:6px;"><strong>Total TTC :</strong> ${formatEur(r.totals.totalTtc)} (${escapeHtml(r.paymentMethod || "")})</div>` : ""}
           <div class="actions">
-            <button type="button" class="danger" onclick="deleteReport(${idx})">Supprimer</button>
+            <button type="button" class="danger sm" onclick="deleteReport(${idx})">Supprimer</button>
           </div>
         </article>
       `).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     window.deleteReport = function(index) {
@@ -358,20 +624,41 @@
         km: document.getElementById("kmInput").value,
         unit: document.getElementById("unitInput").value,
         notes: document.getElementById("notesInput").value.trim(),
-        tech: settings.tech || ""
+        tech: settings.tech || "",
+        hours: parseFloat(document.getElementById("hoursInput").value) || 0,
+        rate: parseFloat(document.getElementById("rateInput").value) || 0,
+        travel: parseFloat(document.getElementById("travelInput").value) || 0,
+        fees: parseFloat(document.getElementById("feesInput").value) || 0,
+        fluids: document.getElementById("fluidsInput").value.trim(),
+        nextDue: document.getElementById("nextDueInput").value.trim(),
+        parts: getParts(),
+        discount: parseFloat(document.getElementById("discountInput").value) || 0,
+        vat: parseFloat(document.getElementById("vatInput").value) || 0,
+        paymentMethod: document.getElementById("paymentMethodInput").value,
+        dueDate: document.getElementById("dueDateInput").value,
+        totals: calculateTotals(),
+        reserves: document.getElementById("reservesInput").value.trim(),
+        signer: document.getElementById("signerInput").value.trim(),
+        signature: hasSignature ? sigCanvas.toDataURL("image/png") : ""
       });
       saveReports(items);
       form.reset();
+      partsBody.innerHTML = "";
       currentPhotos = [];
       photoPreview.innerHTML = "";
+      clearSignature();
       document.getElementById("dateInput").valueAsDate = new Date();
+      calculateTotals();
       renderReports();
     });
 
     document.getElementById("resetFormBtn").addEventListener("click", () => {
       form.reset();
+      partsBody.innerHTML = "";
       currentPhotos = [];
       photoPreview.innerHTML = "";
+      clearSignature();
+      calculateTotals();
     });
 
     document.getElementById("clearAllBtn").addEventListener("click", () => {
@@ -422,6 +709,7 @@
       techInput.value = initialSettings.tech;
     }
     document.getElementById("dateInput").valueAsDate = new Date();
+    calculateTotals();
     renderReports();
   </script>
 </body>
