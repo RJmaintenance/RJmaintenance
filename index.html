@@ -106,7 +106,7 @@
       grid-template-columns: 1fr;
       gap: 18px;
     }
-    @media (min-width: 940px) { main.panel-open { grid-template-columns: 1fr 1.06fr; } }
+    @media (min-width: 940px) { main.panel-open { grid-template-columns: 1.25fr 0.85fr; } }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -153,7 +153,12 @@
     .photo-preview img { width: 92px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
     .settings-panel { display: none; }
     .settings-panel.open { display: block; }
-    .report-list { display: grid; gap: 12px; }
+    .settings-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .report-list { display: grid; gap: 12px; margin-top: 10px; }
     .report-item {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -176,7 +181,9 @@
       </div>
       <div class="toolbar">
         <button type="button" id="toggleThemeBtn">Mode sombre</button>
-        <button type="button" class="gear-btn" id="toggleSettingsBtn">Réglages</button>
+        <button type="button" class="gear-btn" id="toggleSettingsBtn">
+          Réglages <span class="badge" id="reportCount">0 fiche</span>
+        </button>
         <button type="button" class="success" id="exportBtn">Exporter JSON</button>
       </div>
     </div>
@@ -186,7 +193,6 @@
     <section class="card">
       <div class="card-head">
         <h2>Nouveau compte rendu</h2>
-        <span class="badge" id="reportCount">0 fiche</span>
       </div>
       <form id="reportForm">
         <div class="grid-2">
@@ -231,14 +237,6 @@
       </form>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Historique</h2>
-        <button type="button" class="danger" id="clearAllBtn">Tout effacer</button>
-      </div>
-      <div class="report-list" id="reportList"></div>
-    </section>
-
     <aside class="card settings-panel" id="settingsPanel">
       <div class="card-head">
         <h2>Réglages</h2>
@@ -249,6 +247,14 @@
       </div>
       <div class="actions">
         <button type="button" class="primary" id="saveSettingsBtn">Enregistrer les réglages</button>
+      </div>
+
+      <div class="settings-section">
+        <div class="card-head">
+          <h2>Historique</h2>
+          <button type="button" class="danger" id="clearAllBtn">Tout effacer</button>
+        </div>
+        <div class="report-list" id="reportList"></div>
       </div>
     </aside>
   </main>
