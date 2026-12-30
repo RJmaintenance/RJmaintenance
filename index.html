@@ -6,7 +6,7 @@
   <title>RJ Maintenance — Comptes rendus d'intervention</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --text: #0f172a;
@@ -16,20 +16,20 @@
       --success: #15803d;
       --danger: #b91c1c;
       --border: #cbd5e1;
-      --shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.14);
+      --shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.16);
     }
     body.dark-mode {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #0b1220;
+      --bg: #0b1220;
+      --surface: #162032;
+      --surface-2: #0f172a;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --success: #22c55e;
       --danger: #f87171;
-      --border: #334155;
-      --shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.45);
+      --border: #2b3b55;
+      --shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; }
@@ -44,8 +44,8 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: url("./logo-rj.PNG") center / 46% no-repeat;
-      opacity: 0.04;
+      background: url("./logo-rj.PNG") center / 44% no-repeat;
+      opacity: 0.035;
       pointer-events: none;
       z-index: 0;
     }
@@ -55,13 +55,13 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
     }
     .header-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -69,37 +69,20 @@
       align-items: center;
       justify-content: space-between;
     }
-    .brand-block {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-block { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
       padding: 3px;
     }
-    .brand-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .brand-title { margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, .btn-label {
       appearance: none;
       border: 1px solid var(--border);
@@ -117,38 +100,27 @@
     }
     button:hover, .btn-label:hover { border-color: var(--accent); }
     button:active { transform: translateY(1px); }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-    }
+    button.primary { background: var(--accent); color: #fff; border-color: transparent; }
     body.dark-mode button.primary { color: #062033; }
-    button.success {
-      background: var(--success);
-      color: #fff;
-      border-color: transparent;
-    }
+    button.success { background: var(--success); color: #fff; border-color: transparent; }
     body.dark-mode button.success { color: #052e16; }
     button.danger {
       background: transparent;
       color: var(--danger);
       border-color: color-mix(in srgb, var(--danger) 45%, transparent);
     }
-    button.gear-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
+    button.gear-btn.active { background: var(--accent-soft); border-color: var(--accent); }
 
     main {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 20px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
     }
-    @media (min-width: 920px) {
-      main.panel-open { grid-template-columns: 1fr 1.05fr; }
+    @media (min-width: 940px) {
+      main.panel-open { grid-template-columns: 1fr 1.06fr; }
     }
 
     .card {
@@ -167,42 +139,22 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .card h2 {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .card h2 { margin: 0; font-size: 1rem; color: var(--accent); font-weight: 700; }
     .badge {
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
       white-space: nowrap;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .grid-km {
-      display: grid;
-      grid-template-columns: 1fr 84px;
-      gap: 8px;
-    }
-    @media (max-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-km { display: grid; grid-template-columns: 1fr 84px; gap: 8px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     input, textarea, select {
       width: 100%;
       background: var(--surface-2);
@@ -222,15 +174,10 @@
     .field { margin-bottom: 13px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
-    .photo-preview {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .photo-preview img {
-      width: 84px;
-      height: 64px;
+      width: 92px;
+      height: 68px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -238,169 +185,76 @@
 
     .settings-panel { display: none; }
     .settings-panel.open { display: block; }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
     body.dark-mode .tab-btn.active { color: #062033; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 10px 0;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 0.9rem; color: var(--text); }
     .check-row input[type="checkbox"] { width: auto; margin: 0; }
 
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 640px) {
-      .filter-row { grid-template-columns: 1fr; }
-    }
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 560px;
-      overflow-y: auto;
-    }
-    .item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-    }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: baseline;
-    }
+    .filter-row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .filter-row { grid-template-columns: 1fr; } }
+
+    .history-list { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow-y: auto; }
+    .item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+    .item-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .item-title { font-weight: 700; font-size: 0.96rem; }
     .item-meta { font-size: 0.8rem; color: var(--muted); }
-    .item-reps {
-      margin: 8px 0 10px;
-      padding-left: 18px;
-      font-size: 0.89rem;
-    }
-    .empty {
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-      padding: 24px 8px;
-    }
-    .status-note {
-      font-size: 0.82rem;
-      color: var(--success);
-      min-height: 18px;
-      margin-top: 6px;
-    }
+    .item-reps { margin: 8px 0 10px; padding-left: 18px; font-size: 0.89rem; }
+    .empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 24px 8px; }
+    .status-note { font-size: 0.82rem; color: var(--success); min-height: 18px; margin-top: 6px; }
+    .warn-note { font-size: 0.8rem; color: var(--danger); min-height: 16px; margin-top: 4px; }
 
     /* Impression / PDF */
     #printArea { display: none; }
     .print-watermark { display: none; }
     @page { margin: 12mm; }
     @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      header, main, .settings-panel, .no-print, body::before {
-        display: none !important;
-      }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      header, main, .settings-panel, .no-print, body::before { display: none !important; }
       body { background: #fff; color: #0f172a; }
       .print-watermark.active-watermark {
         display: block !important;
         position: fixed;
         inset: 0;
         margin: auto;
-        width: 46%;
-        max-height: 50vh;
+        width: 44%;
+        max-height: 48vh;
         object-fit: contain;
-        opacity: 0.07;
+        opacity: 0.06;
         pointer-events: none;
         z-index: 0;
       }
-      #printArea {
-        display: block !important;
-        position: relative;
-        z-index: 1;
-        padding: 4px;
-      }
+      #printArea { display: block !important; position: relative; z-index: 1; padding: 4px; }
       .pdf-box {
         border: 2px solid #0f172a;
         border-radius: 8px;
         padding: 20px;
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.95);
       }
       .pdf-header {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         gap: 12px;
-        border-bottom: 1px solid #cbd5e1;
+        border-bottom: 1.5px solid #0f172a;
         padding-bottom: 12px;
         margin-bottom: 14px;
       }
-      .pdf-box h1 { margin: 0 0 4px; font-size: 1.3rem; }
+      .pdf-box h1 { margin: 0 0 4px; font-size: 1.32rem; }
       .pdf-sub { color: #475569; font-size: 0.88rem; }
       .pdf-brand { text-align: right; font-size: 0.86rem; line-height: 1.35; }
-      .pdf-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px 12px;
-        margin-bottom: 14px;
-        font-size: 0.92rem;
-      }
-      .pdf-section {
-        border-top: 1px solid #cbd5e1;
-        padding-top: 10px;
-        margin-bottom: 12px;
-        font-size: 0.92rem;
-      }
+      .pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-bottom: 14px; font-size: 0.92rem; }
+      .pdf-section { border-top: 1px solid #cbd5e1; padding-top: 10px; margin-bottom: 12px; font-size: 0.92rem; }
       .pdf-box ul { margin: 6px 0 0; padding-left: 20px; }
-      .pdf-photos {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 8px;
-      }
-      .pdf-photos img {
-        width: 170px;
-        height: 120px;
-        object-fit: cover;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-      }
+      .pdf-photos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+      .pdf-photos img { width: 170px; height: 120px; object-fit: cover; border: 1px solid #cbd5e1; border-radius: 6px; }
       .pdf-accept { font-size: 0.86rem; font-weight: 600; margin-top: 10px; }
       .pdf-mentions { font-size: 0.8rem; color: #475569; margin-top: 12px; }
-      .pdf-sign {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        margin-top: 22px;
-        font-size: 0.88rem;
-      }
-      .sign-box {
-        border-top: 1px dashed #64748b;
-        padding-top: 8px;
-        min-height: 62px;
-      }
+      .pdf-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 22px; font-size: 0.88rem; }
+      .sign-box { border-top: 1px dashed #64748b; padding-top: 8px; min-height: 62px; }
     }
   </style>
 </head>
@@ -408,4 +262,730 @@
   <img src="./logo-rj.PNG" alt="" id="printWatermark" class="print-watermark active-watermark" />
 
   <header>
-    <div class="header-inner
+    <div class="header-inner">
+      <div class="brand-block">
+        <img src="./logo-rj.PNG" alt="Logo RJ Maintenance" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">RJ Maintenance</h1>
+          <div class="brand-sub">Comptes rendus d'intervention — Véhicules &amp; engins de chantier</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button
+          type="button"
+          id="gearBtn"
+          class="gear-btn"
+          title="Options, historique et réglages"
+          aria-expanded="false"
+          onclick="togglePanel()"
+        >
+          ⚙️ Options (<span id="countHeader">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainLayout">
+    <section class="card">
+      <div class="card-head">
+        <h2 id="formTitle">Nouveau compte rendu</h2>
+        <span class="badge" id="refBadge">Réf. auto</span>
+      </div>
+      <form id="crForm" onsubmit="handleFormSubmit(event)">
+        <input type="hidden" id="editId" />
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="reference">N° d'intervention</label>
+            <input id="reference" placeholder="Ex. RJ-2026-001" />
+          </div>
+          <div class="field">
+            <label for="client">Client / Société</label>
+            <input id="client" placeholder="Ex. Mutiluxe, Chic Auto, Particulier..." />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="marque">Marque &amp; modèle *</label>
+            <input id="marque" required placeholder="Ex. Renault Clio 4, Manitou..." />
+          </div>
+          <div class="field">
+            <label for="immat">Immatriculation / N° parc</label>
+            <input id="immat" placeholder="Ex. AB-123-CD" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="km">Kilométrage / Heures *</label>
+            <div class="grid-km">
+              <input id="km" type="number" min="0" required placeholder="Ex. 142500" />
+              <select id="unite" aria-label="Unité">
+                <option value="km">km</option>
+                <option value="h">h</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="date">Date &amp; heure *</label>
+            <input id="date" type="datetime-local" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="diagnostic">Motif / diagnostic constaté</label>
+          <input id="diagnostic" placeholder="Ex. Voyant moteur, bruit train avant, fuite hydraulique..." />
+        </div>
+
+        <div class="field">
+          <label for="reparations">Réparations effectuées (1 par ligne) *</label>
+          <textarea id="reparations" required placeholder="Ex. Vidange moteur + filtre huile&#10;Remplacement plaquettes avant&#10;Contrôle faisceau"></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="pieces">Pièces / consommables</label>
+            <input id="pieces" placeholder="Ex. 5L 5W30 (fourni RJ), plaquettes AV" />
+          </div>
+          <div class="field">
+            <label for="observations">Observations / suite à prévoir</label>
+            <input id="observations" placeholder="Ex. Pneus arrière à surveiller" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="photos">Photos avant / après (max 2, compressées en local)</label>
+          <input id="photos" type="file" accept="image/*" multiple onchange="gererPhotos(event)" />
+          <div id="photoPreview" class="photo-preview"></div>
+          <div id="photoWarning" class="warn-note"></div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Enregistrer la fiche</button>
+          <button type="button" class="success" onclick="enregistrerEtPDF()">Enregistrer &amp; PDF</button>
+          <button type="button" onclick="reinitialiserForm()">Vider</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="settingsPanel" class="card settings-panel" aria-label="Options et historique">
+      <div class="card-head">
+        <h2>Options &amp; gestion</h2>
+        <span class="badge">Privé (non imprimé)</span>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="tab-history" onclick="switchTab('tab-history')">
+          Historique (<span id="count">0</span>)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-company" onclick="switchTab('tab-company')">
+          Entreprise &amp; PDF
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-data" onclick="switchTab('tab-data')">
+          Données
+        </button>
+      </div>
+
+      <div id="tab-history" class="tab-content active">
+        <div class="filter-row">
+          <input id="search" type="search" placeholder="Rechercher client, marque, immat, réf..." oninput="rendreListe()" />
+          <input id="filterMonth" type="month" title="Filtrer par mois" onchange="rendreListe()" />
+          <button type="button" onclick="exporterRecapFiltre()">Récap PDF</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+
+      <div id="tab-company" class="tab-content">
+        <div class="field">
+          <label for="companyName">Nom commercial</label>
+          <input id="companyName" placeholder="Ex. RJ Maintenance" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="companyPhone">Téléphone</label>
+            <input id="companyPhone" placeholder="Ex. 0694..." />
+          </div>
+          <div class="field">
+            <label for="companyEmail">E-mail</label>
+            <input id="companyEmail" placeholder="Ex. contact@rjmaintenance..." />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="companyZone">Zone d'intervention</label>
+            <input id="companyZone" placeholder="Ex. Cayenne, Matoury, Rémire..." />
+          </div>
+          <div class="field">
+            <label for="companyLegal">SIRET / Statut</label>
+            <input id="companyLegal" placeholder="Ex. Micro-entreprise — SIRET" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="companyTax">Mention TVA / facturation</label>
+          <input id="companyTax" placeholder="Ex. TVA non applicable / Devis sur demande" />
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="optDarkMode" />
+          Mode sombre à l'écran (désactivé en présentation par défaut)
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="optWatermark" checked />
+          Afficher le filigrane logo sur le PDF
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="optSignatures" checked />
+          Afficher l'acceptation &amp; les signatures sur le PDF
+        </label>
+        <div class="actions">
+          <button type="button" class="primary" onclick="sauvegarderParametres()">Enregistrer les réglages</button>
+        </div>
+        <div id="settingsStatus" class="status-note"></div>
+      </div>
+
+      <div id="tab-data" class="tab-content">
+        <p class="item-meta" style="margin-top:0;">
+          Sauvegarde locale dans le navigateur. Dernier export JSON : <strong id="lastExportLabel">Jamais</strong>
+        </p>
+        <div class="actions">
+          <button type="button" onclick="exporterJSON()">Exporter JSON</button>
+          <label class="btn-label">
+            Importer JSON
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importerJSON(event)" />
+          </label>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+        <div class="actions">
+          <button type="button" class="danger" onclick="viderToutHistorique()">Supprimer tout l'historique</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="printArea"></div>
+
+  <script>
+    const STORAGE_KEY = "cr_vehicules_v1";
+    const SETTINGS_KEY = "cr_vehicules_settings_v1";
+    const META_KEY = "cr_vehicules_meta_v1";
+
+    const DEFAULT_SETTINGS = {
+      name: "RJ Maintenance",
+      phone: "",
+      email: "",
+      zone: "",
+      legal: "",
+      tax: "",
+      darkMode: false,
+      watermark: true,
+      signatures: true
+    };
+
+    let pendingPhotos = [];
+    let submitMode = "save";
+
+    function chargerParametres() {
+      try {
+        return { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}) };
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function appliquerParametresUI() {
+      const s = chargerParametres();
+      document.getElementById("companyName").value = s.name;
+      document.getElementById("companyPhone").value = s.phone;
+      document.getElementById("companyEmail").value = s.email;
+      document.getElementById("companyZone").value = s.zone;
+      document.getElementById("companyLegal").value = s.legal;
+      document.getElementById("companyTax").value = s.tax;
+      document.getElementById("optDarkMode").checked = Boolean(s.darkMode);
+      document.getElementById("optWatermark").checked = Boolean(s.watermark);
+      document.getElementById("optSignatures").checked = Boolean(s.signatures);
+      document.body.classList.toggle("dark-mode", Boolean(s.darkMode));
+      document.getElementById("printWatermark").classList.toggle("active-watermark", Boolean(s.watermark));
+    }
+
+    function sauvegarderParametres() {
+      const settings = {
+        name: document.getElementById("companyName").value.trim() || "RJ Maintenance",
+        phone: document.getElementById("companyPhone").value.trim(),
+        email: document.getElementById("companyEmail").value.trim(),
+        zone: document.getElementById("companyZone").value.trim(),
+        legal: document.getElementById("companyLegal").value.trim(),
+        tax: document.getElementById("companyTax").value.trim(),
+        darkMode: document.getElementById("optDarkMode").checked,
+        watermark: document.getElementById("optWatermark").checked,
+        signatures: document.getElementById("optSignatures").checked
+      };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      appliquerParametresUI();
+      const el = document.getElementById("settingsStatus");
+      el.textContent = "Réglages enregistrés.";
+      setTimeout(() => { el.textContent = ""; }, 2500);
+    }
+
+    function mettreAJourMetaExport() {
+      try {
+        const meta = JSON.parse(localStorage.getItem(META_KEY)) || {};
+        document.getElementById("lastExportLabel").textContent = meta.lastExport || "Jamais";
+      } catch {
+        document.getElementById("lastExportLabel").textContent = "Jamais";
+      }
+    }
+
+    function togglePanel() {
+      const panel = document.getElementById("settingsPanel");
+      const main = document.getElementById("mainLayout");
+      const btn = document.getElementById("gearBtn");
+      const isOpen = panel.classList.toggle("open");
+      main.classList.toggle("panel-open", isOpen);
+      btn.classList.toggle("active", isOpen);
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-content").forEach(c => c.classList.toggle("active", c.id === tabId));
+    }
+
+    function chargerDonnees() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function sauvegarderDonnees(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function dateLocaleInput() {
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      return now.toISOString().slice(0, 16);
+    }
+
+    function genererReference(list) {
+      const year = new Date().getFullYear();
+      let maxNum = 0;
+      for (const item of list) {
+        const m = String(item?.reference || "").match(/(\d+)$/);
+        if (m) maxNum = Math.max(maxNum, Number(m[1]));
+      }
+      return `RJ-${year}-${String(Math.max(maxNum, list.length) + 1).padStart(3, "0")}`;
+    }
+
+    function formaterDate(val) {
+      if (!val) return "";
+      const d = new Date(val);
+      return isNaN(d) ? val : d.toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function formaterKm(val, unite = "km") {
+      const n = Number(val);
+      const unit = unite === "h" ? " h" : " km";
+      return Number.isFinite(n) ? n.toLocaleString("fr-FR") + unit : val + unit;
+    }
+
+    function echappementHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function rendreApercuPhotos() {
+      const wrap = document.getElementById("photoPreview");
+      wrap.innerHTML = pendingPhotos.map(src => `<img src="${src}" alt="Aperçu intervention" />`).join("");
+    }
+
+    function compresserImage(file, maxW = 860, quality = 0.68) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function gererPhotos(event) {
+      const warn = document.getElementById("photoWarning");
+      warn.textContent = "";
+      const files = Array.from(event.target.files || []).slice(0, 2);
+      if (files.length === 0) return;
+      try {
+        pendingPhotos = await Promise.all(files.map(f => compresserImage(f)));
+        rendreApercuPhotos();
+      } catch {
+        warn.textContent = "Impossible de lire une des photos.";
+      }
+    }
+
+    function enregistrerEtPDF() {
+      submitMode = "pdf";
+      document.getElementById("crForm").requestSubmit();
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const mode = submitMode;
+      submitMode = "save";
+
+      const list = chargerDonnees();
+      const id = document.getElementById("editId").value || String(Date.now());
+      const reference = document.getElementById("reference").value.trim() || genererReference(list);
+      const client = document.getElementById("client").value.trim();
+      const marque = document.getElementById("marque").value.trim();
+      const immat = document.getElementById("immat").value.trim().toUpperCase();
+      const km = document.getElementById("km").value.trim();
+      const unite = document.getElementById("unite").value || "km";
+      const date = document.getElementById("date").value;
+      const diagnostic = document.getElementById("diagnostic").value.trim();
+      const reparations = document.getElementById("reparations").value
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean);
+      const pieces = document.getElementById("pieces").value.trim();
+      const observations = document.getElementById("observations").value.trim();
+
+      if (!marque || !km || reparations.length === 0) return;
+
+      const entry = {
+        id,
+        reference,
+        client,
+        marque,
+        immat,
+        km,
+        unite,
+        date,
+        diagnostic,
+        reparations,
+        pieces,
+        observations,
+        photos: pendingPhotos.slice(0, 2)
+      };
+
+      const idx = list.findIndex(x => x.id === id);
+      if (idx >= 0) list[idx] = entry;
+      else list.unshift(entry);
+
+      try {
+        sauvegarderDonnees(list);
+      } catch {
+        document.getElementById("photoWarning").textContent = "Espace local saturé : retire une photo ou exporte un JSON.";
+        return;
+      }
+
+      reinitialiserForm();
+      rendreListe();
+
+      if (mode === "pdf") {
+        exporterPDF(id);
+      }
+    }
+
+    function modifierCR(id) {
+      const entry = chargerDonnees().find(x => x.id === id);
+      if (!entry) return;
+      document.getElementById("editId").value = entry.id;
+      document.getElementById("reference").value = entry.reference || "";
+      document.getElementById("refBadge").textContent = entry.reference || "Réf. auto";
+      document.getElementById("client").value = entry.client || "";
+      document.getElementById("marque").value = entry.marque;
+      document.getElementById("immat").value = entry.immat || "";
+      document.getElementById("km").value = entry.km;
+      document.getElementById("unite").value = entry.unite || "km";
+      document.getElementById("date").value = entry.date || dateLocaleInput();
+      document.getElementById("diagnostic").value = entry.diagnostic || "";
+      document.getElementById("reparations").value = (entry.reparations || []).join("\n");
+      document.getElementById("pieces").value = entry.pieces || "";
+      document.getElementById("observations").value = entry.observations || "";
+      pendingPhotos = Array.isArray(entry.photos) ? entry.photos.slice(0, 2) : [];
+      rendreApercuPhotos();
+      document.getElementById("photoWarning").textContent = "";
+      document.getElementById("formTitle").textContent = "Modifier le compte rendu";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function supprimerCR(id) {
+      if (!confirm("Supprimer ce compte rendu ?")) return;
+      const list = chargerDonnees().filter(x => x.id !== id);
+      sauvegarderDonnees(list);
+      rendreListe();
+    }
+
+    function viderToutHistorique() {
+      if (!confirm("Supprimer définitivement tous les comptes rendus enregistrés ?")) return;
+      sauvegarderDonnees([]);
+      rendreListe();
+    }
+
+    function reinitialiserForm() {
+      const nextRef = genererReference(chargerDonnees());
+      document.getElementById("crForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("reference").value = nextRef;
+      document.getElementById("refBadge").textContent = nextRef;
+      document.getElementById("unite").value = "km";
+      document.getElementById("date").value = dateLocaleInput();
+      document.getElementById("formTitle").textContent = "Nouveau compte rendu";
+      pendingPhotos = [];
+      rendreApercuPhotos();
+      document.getElementById("photoWarning").textContent = "";
+    }
+
+    function copierResume(id) {
+      const entry = chargerDonnees().find(x => x.id === id);
+      if (!entry) return;
+      const s = chargerParametres();
+      const lines = [
+        `${s.name} — ${entry.reference || "Compte rendu"}`,
+        entry.client ? `Client : ${entry.client}` : "",
+        `Véhicule : ${entry.marque}${entry.immat ? ` (${entry.immat})` : ""}`,
+        `Relevé : ${formaterKm(entry.km, entry.unite)}`,
+        `Date : ${formaterDate(entry.date)}`,
+        entry.diagnostic ? `Diagnostic : ${entry.diagnostic}` : "",
+        "Travaux :",
+        ...(entry.reparations || []).map(r => `- ${r}`),
+        entry.pieces ? `Pièces : ${entry.pieces}` : "",
+        entry.observations ? `Observations : ${entry.observations}` : ""
+      ].filter(Boolean);
+      navigator.clipboard?.writeText(lines.join("\n")).then(() => alert("Résumé copié."));
+    }
+
+    function exporterPDF(id) {
+      const entry = chargerDonnees().find(x => x.id === id);
+      if (!entry) return;
+      const s = chargerParametres();
+
+      document.getElementById("printWatermark").classList.toggle("active-watermark", Boolean(s.watermark));
+
+      const repsHTML = (entry.reparations || []).map(r => `<li>${echappementHTML(r)}</li>`).join("");
+      const brandLines = [
+        `<strong>${echappementHTML(s.name)}</strong>`,
+        s.phone ? echappementHTML(s.phone) : "",
+        s.email ? echappementHTML(s.email) : "",
+        s.zone ? echappementHTML(s.zone) : ""
+      ].filter(Boolean).join("<br>");
+
+      const photosHTML = Array.isArray(entry.photos) && entry.photos.length > 0
+        ? `
+          <div class="pdf-section">
+            <strong>Photos d'intervention :</strong>
+            <div class="pdf-photos">
+              ${entry.photos.map(src => `<img src="${src}" alt="Photo intervention" />`).join("")}
+            </div>
+          </div>
+        `
+        : "";
+
+      const mentions = [s.legal, s.tax].filter(Boolean).join(" — ");
+      const signHTML = s.signatures
+        ? `
+          <div class="pdf-accept">☑ Travaux exécutés selon accord — Date : ____/____/________</div>
+          <div class="pdf-sign">
+            <div class="sign-box">Signature intervenant</div>
+            <div class="sign-box">Signature / cachet client</div>
+          </div>
+        `
+        : "";
+
+      document.getElementById("printArea").innerHTML = `
+        <div class="pdf-box">
+          <div class="pdf-header">
+            <div>
+              <h1>Compte rendu d'intervention</h1>
+              <div class="pdf-sub">Réf. ${echappementHTML(entry.reference || "—")} · Édité le ${new Date().toLocaleDateString("fr-FR")}</div>
+            </div>
+            <div class="pdf-brand">${brandLines}</div>
+          </div>
+          <div class="pdf-grid">
+            <div><strong>Client / Société :</strong> ${echappementHTML(entry.client || "—")}</div>
+            <div><strong>Date intervention :</strong> ${echappementHTML(formaterDate(entry.date))}</div>
+            <div><strong>Véhicule / Engin :</strong> ${echappementHTML(entry.marque)}</div>
+            <div><strong>Immatriculation / Parc :</strong> ${echappementHTML(entry.immat || "—")}</div>
+            <div><strong>Relevé :</strong> ${echappementHTML(formaterKm(entry.km, entry.unite))}</div>
+            <div><strong>Motif / diagnostic :</strong> ${echappementHTML(entry.diagnostic || "—")}</div>
+          </div>
+          <div class="pdf-section">
+            <strong>Réparations effectuées :</strong>
+            <ul>${repsHTML}</ul>
+          </div>
+          <div class="pdf-section">
+            <strong>Pièces / consommables :</strong> ${echappementHTML(entry.pieces || "—")}
+          </div>
+          <div class="pdf-section">
+            <strong>Observations / suite à prévoir :</strong> ${echappementHTML(entry.observations || "Aucune observation particulière.")}
+          </div>
+          ${photosHTML}
+          ${mentions ? `<div class="pdf-mentions">${echappementHTML(mentions)}</div>` : ""}
+          ${signHTML}
+        </div>
+      `;
+      window.print();
+    }
+
+    function getFilteredList() {
+      const q = (document.getElementById("search").value || "").toLowerCase().trim();
+      const month = document.getElementById("filterMonth").value || "";
+      return chargerDonnees().filter(item => {
+        if (month && !String(item.date || "").startsWith(month)) return false;
+        if (!q) return true;
+        const hay = [
+          item.reference,
+          item.client,
+          item.marque,
+          item.immat,
+          item.km,
+          item.diagnostic,
+          ...(item.reparations || []),
+          item.pieces,
+          item.observations
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function exporterRecapFiltre() {
+      const list = getFilteredList();
+      if (list.length === 0) {
+        alert("Aucune fiche à inclure dans le récapitulatif.");
+        return;
+      }
+      const s = chargerParametres();
+      const month = document.getElementById("filterMonth").value || "Toutes périodes";
+      document.getElementById("printWatermark").classList.remove("active-watermark");
+
+      const rows = list.map(item => `
+        <div class="pdf-section">
+          <strong>${echappementHTML(item.reference || "Fiche")}</strong> · ${echappementHTML(formaterDate(item.date))}
+          · ${echappementHTML(item.client || "Client non précisé")}<br>
+          <strong>Véhicule :</strong> ${echappementHTML(item.marque)} (${echappementHTML(item.immat || "—")}) · ${echappementHTML(formaterKm(item.km, item.unite))}<br>
+          <strong>Travaux :</strong> ${echappementHTML((item.reparations || []).join(" ; "))}
+        </div>
+      `).join("");
+
+      document.getElementById("printArea").innerHTML = `
+        <div class="pdf-box">
+          <div class="pdf-header">
+            <div>
+              <h1>Récapitulatif d'interventions</h1>
+              <div class="pdf-sub">Période : ${echappementHTML(month)} · ${list.length} fiche(s)</div>
+            </div>
+            <div class="pdf-brand"><strong>${echappementHTML(s.name)}</strong></div>
+          </div>
+          ${rows}
+        </div>
+      `;
+      window.print();
+    }
+
+    function exporterJSON() {
+      const data = chargerDonnees();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `comptes_rendus_vehicules_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      const stamp = new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+      localStorage.setItem(META_KEY, JSON.stringify({ lastExport: stamp }));
+      mettreAJourMetaExport();
+    }
+
+    function importerJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported)) throw new Error("Format invalide");
+          const current = chargerDonnees();
+          const map = new Map(current.map(item => [item.id, item]));
+          for (const item of imported) {
+            if (item && item.id && item.marque) map.set(item.id, item);
+          }
+          const merged = Array.from(map.values()).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+          sauvegarderDonnees(merged);
+          rendreListe();
+          alert("Import terminé.");
+        } catch {
+          alert("Fichier JSON invalide.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function rendreListe() {
+      const all = chargerDonnees();
+      document.getElementById("countHeader").textContent = all.length;
+
+      const list = getFilteredList();
+      document.getElementById("count").textContent = list.length;
+      const container = document.getElementById("historyList");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty">Aucun compte rendu enregistré.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <article class="item">
+          <div class="item-top">
+            <div class="item-title">${echappementHTML(item.marque)} ${item.immat ? `· ${echappementHTML(item.immat)}` : ""}</div>
+            <div class="item-meta">${echappementHTML(formaterKm(item.km, item.unite))}</div>
+          </div>
+          <div class="item-meta">
+            ${item.reference ? `${echappementHTML(item.reference)} · ` : ""}
+            ${item.client ? `${echappementHTML(item.client)} · ` : ""}
+            ${echappementHTML(formaterDate(item.date))}
+          </div>
+          ${item.diagnostic ? `<div class="item-meta" style="margin-top:4px;">Diagnostic : ${echappementHTML(item.diagnostic)}</div>` : ""}
+          <ul class="item-reps">
+            ${(item.reparations || []).map(r => `<li>${echappementHTML(r)}</li>`).join("")}
+          </ul>
+          ${item.pieces ? `<div class="item-meta" style="margin-bottom:4px;">Pièces : ${echappementHTML(item.pieces)}</div>` : ""}
+          ${item.observations ? `<div class="item-meta" style="margin-bottom:8px;">Note : ${echappementHTML(item.observations)}</div>` : ""}
+          <div class="actions">
+            <button type="button" class="success" onclick="exporterPDF('${item.id}')">PDF / Imprimer</button>
+            <button type="button" onclick="copierResume('${item.id}')">Copier texte</button>
+            <button type="button" onclick="modifierCR('${item.id}')">Modifier</button>
+            <button type="button" class="danger" onclick="supprimerCR('${item.id}')">Supprimer</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("date").value = dateLocaleInput();
+    const initialRef = genererReference(chargerDonnees());
+    document.getElementById("reference").value = initialRef;
+    document.getElementById("refBadge").textContent = initialRef;
+    appliquerParametresUI();
+    mettreAJourMetaExport();
+    rendreListe();
+  </script>
+</body>
+</html>
