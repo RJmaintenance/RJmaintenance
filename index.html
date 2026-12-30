@@ -53,8 +53,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: color-mix(in srgb, var(--surface) 94%, transparent);
-      backdrop-filter: blur(10px);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
     }
@@ -97,7 +96,7 @@
     button:hover, .btn-label:hover { border-color: var(--accent); }
     button.primary { background: var(--accent); color: #fff; border-color: transparent; }
     button.success { background: var(--success); color: #fff; border-color: transparent; }
-    button.danger { background: transparent; color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+    button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
     button.gear-btn.active { background: var(--accent-soft); border-color: var(--accent); }
     main {
       max-width: 1140px;
@@ -154,3 +153,270 @@
     .photo-preview img { width: 92px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
     .settings-panel { display: none; }
     .settings-panel.open { display: block; }
+    .report-list { display: grid; gap: 12px; }
+    .report-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .report-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    .empty { color: var(--muted); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-block">
+        <img src="./logo-rj.PNG" alt="Logo RJ Maintenance" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">RJ Maintenance</h1>
+          <div class="brand-sub">Comptes rendus d'intervention</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="toggleThemeBtn">Mode sombre</button>
+        <button type="button" class="gear-btn" id="toggleSettingsBtn">Réglages</button>
+        <button type="button" class="success" id="exportBtn">Exporter JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainGrid">
+    <section class="card">
+      <div class="card-head">
+        <h2>Nouveau compte rendu</h2>
+        <span class="badge" id="reportCount">0 fiche</span>
+      </div>
+      <form id="reportForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="dateInput">Date</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <div class="field">
+            <label for="clientInput">Client / Chantier</label>
+            <input type="text" id="clientInput" placeholder="Ex. Chantier Matoury" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="machineInput">Véhicule / Engin</label>
+            <input type="text" id="machineInput" placeholder="Ex. Manitou / Utilitaire" required />
+          </div>
+          <div class="field">
+            <label for="kmInput">Compteur (km / h)</label>
+            <div class="grid-km">
+              <input type="number" id="kmInput" min="0" placeholder="1250" />
+              <select id="unitInput">
+                <option value="h">h</option>
+                <option value="km">km</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notesInput">Diagnostic &amp; travaux effectués</label>
+          <textarea id="notesInput" placeholder="Décrire la panne, les pièces remplacées, les tests..." required></textarea>
+        </div>
+        <div class="field">
+          <label for="photosInput">Photos d'intervention</label>
+          <input type="file" id="photosInput" accept="image/*" multiple />
+          <div class="photo-preview" id="photoPreview"></div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Enregistrer</button>
+          <button type="button" id="resetFormBtn">Réinitialiser</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Historique</h2>
+        <button type="button" class="danger" id="clearAllBtn">Tout effacer</button>
+      </div>
+      <div class="report-list" id="reportList"></div>
+    </section>
+
+    <aside class="card settings-panel" id="settingsPanel">
+      <div class="card-head">
+        <h2>Réglages</h2>
+      </div>
+      <div class="field">
+        <label for="techInput">Technicien par défaut</label>
+        <input type="text" id="techInput" placeholder="Nom du technicien" />
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="saveSettingsBtn">Enregistrer les réglages</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "rj_maintenance_reports_v1";
+    const SETTINGS_KEY = "rj_maintenance_settings_v1";
+
+    const mainGrid = document.getElementById("mainGrid");
+    const form = document.getElementById("reportForm");
+    const reportList = document.getElementById("reportList");
+    const reportCount = document.getElementById("reportCount");
+    const photoPreview = document.getElementById("photoPreview");
+    const photosInput = document.getElementById("photosInput");
+    const settingsPanel = document.getElementById("settingsPanel");
+    const toggleSettingsBtn = document.getElementById("toggleSettingsBtn");
+    const toggleThemeBtn = document.getElementById("toggleThemeBtn");
+    const techInput = document.getElementById("techInput");
+
+    let currentPhotos = [];
+
+    function loadReports() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveReports(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function loadSettings() {
+      try {
+        return JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function renderReports() {
+      const items = loadReports();
+      reportCount.textContent = `${items.length} fiche${items.length > 1 ? "s" : ""}`;
+      if (!items.length) {
+        reportList.innerHTML = '<p class="empty">Aucun compte rendu enregistré pour le moment.</p>';
+        return;
+      }
+      reportList.innerHTML = items.map((r, idx) => `
+        <article class="report-item">
+          <div class="report-meta">
+            <strong>${escapeHtml(r.client)}</strong> — ${escapeHtml(r.date)} · ${escapeHtml(r.machine)}${r.km ? ` (${escapeHtml(r.km)} ${escapeHtml(r.unit)})` : ""}${r.tech ? ` · ${escapeHtml(r.tech)}` : ""}
+          </div>
+          <div>${escapeHtml(r.notes).replace(/\n/g, "<br>")}</div>
+          <div class="actions">
+            <button type="button" class="danger" onclick="deleteReport(${idx})">Supprimer</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.deleteReport = function(index) {
+      const items = loadReports();
+      items.splice(index, 1);
+      saveReports(items);
+      renderReports();
+    };
+
+    photosInput.addEventListener("change", () => {
+      currentPhotos = [];
+      photoPreview.innerHTML = "";
+      const files = Array.from(photosInput.files || []).slice(0, 4);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          currentPhotos.push(reader.result);
+          const img = document.createElement("img");
+          img.src = reader.result;
+          photoPreview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const settings = loadSettings();
+      const items = loadReports();
+      items.unshift({
+        date: document.getElementById("dateInput").value,
+        client: document.getElementById("clientInput").value.trim(),
+        machine: document.getElementById("machineInput").value.trim(),
+        km: document.getElementById("kmInput").value,
+        unit: document.getElementById("unitInput").value,
+        notes: document.getElementById("notesInput").value.trim(),
+        tech: settings.tech || ""
+      });
+      saveReports(items);
+      form.reset();
+      currentPhotos = [];
+      photoPreview.innerHTML = "";
+      document.getElementById("dateInput").valueAsDate = new Date();
+      renderReports();
+    });
+
+    document.getElementById("resetFormBtn").addEventListener("click", () => {
+      form.reset();
+      currentPhotos = [];
+      photoPreview.innerHTML = "";
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      if (confirm("Effacer tous les comptes rendus ?")) {
+        saveReports([]);
+        renderReports();
+      }
+    });
+
+    toggleSettingsBtn.addEventListener("click", () => {
+      const isOpen = settingsPanel.classList.toggle("open");
+      mainGrid.classList.toggle("panel-open", isOpen);
+      toggleSettingsBtn.classList.toggle("active", isOpen);
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const settings = loadSettings();
+      settings.tech = techInput.value.trim();
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      renderReports();
+    });
+
+    toggleThemeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      const settings = loadSettings();
+      settings.darkMode = isDark;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      toggleThemeBtn.textContent = isDark ? "Mode clair" : "Mode sombre";
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(loadReports(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rj-maintenance-comptes-rendus.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Initialisation
+    const initialSettings = loadSettings();
+    if (initialSettings.darkMode) {
+      document.body.classList.add("dark-mode");
+      toggleThemeBtn.textContent = "Mode clair";
+    }
+    if (initialSettings.tech) {
+      techInput.value = initialSettings.tech;
+    }
+    document.getElementById("dateInput").valueAsDate = new Date();
+    renderReports();
+  </script>
+</body>
+</html>
